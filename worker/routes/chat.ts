@@ -2,7 +2,7 @@
  * POST /api/chat
  *
  * Streams a chat response from the LLM (OpenRouter Gemma 4 31B IT) with
- * tool-calling against the KB and Calendly tools.
+ * tool-calling against the lab knowledge base (get_info only since 2026-12-02).
  * Logs the conversation + every message + every tool call to D1.
  *
  * Request body:
@@ -23,7 +23,7 @@
 
 import type { Env } from "../types";
 import { runChatLoop, SSEWriter, type GroqMessage } from "../lib/llm";
-import { TOOL_SCHEMAS, runTool } from "../lib/tools";
+import { TOOL_SCHEMAS, runTool, type ToolContext } from "../lib/tools";
 import { SYSTEM_PROMPT } from "../system-prompt";
 import {
   addMessage,
@@ -32,15 +32,12 @@ import {
   createConversation,
   getConversationMessageCount,
 } from "../lib/db";
+import { isAllowedOrigin } from "../lib/cors";
+import { notifyNewLead } from "../lib/leads";
 
 const MAX_MESSAGE_CHARS = 1000;
 const MAX_TURNS = 20;
 const RATE_LIMIT_PER_MIN = 20;
-const ALLOWED_ORIGINS = new Set<string>([
-  "https://labs.codantrix.com",
-  "http://localhost:8787",
-  "http://127.0.0.1:8787",
-]);
 
 export async function handleChat(
   request: Request,
@@ -48,10 +45,10 @@ export async function handleChat(
   ctx?: ExecutionContext
 ): Promise<Response> {
   // Origin enforcement (browser CORS already blocks reads, this also blocks
-  // server-to-server abuse: only requests from allowlisted Origin or with
-  // no Origin at all from non-browser tooling are accepted).
-  const origin = request.headers.get("Origin");
-  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+  // server-to-server abuse: only requests from the same origin, an
+  // allowlisted Origin, or with no Origin at all from non-browser tooling
+  // are accepted).
+  if (!isAllowedOrigin(request)) {
     return jsonError(403, "origin-not-allowed");
   }
 
@@ -104,7 +101,7 @@ export async function handleChat(
       return jsonError(429, "conversation-full", {
         max_turns: MAX_TURNS,
         suggestion:
-          "Start a new chat or book a scope call at https://calendly.com/hassanalimehdi.",
+          "Start a new chat, or email contact@codantrix.com.",
       });
     } else {
       history = await loadHistory(env.DB, conversationId);
@@ -141,10 +138,17 @@ export async function handleChat(
   const writer = writable.getWriter();
   const sse = new SSEWriter(writer);
 
-  const toolCtx = {
+  const toolCtx: ToolContext = {
     db: env.DB,
     conversationId,
     calendlyToken: env.CALENDLY_TOKEN,
+    // New lead from capture_lead → email contact@ + confirm to the visitor,
+    // in the background. No-op (logged) when RESEND_API_KEY isn't set.
+    onLeadInserted: (lead) => {
+      const job = notifyNewLead(env.RESEND_API_KEY, lead);
+      if (ctx?.waitUntil) ctx.waitUntil(job);
+      else void job;
+    },
   };
 
   const loopPromise = (async () => {

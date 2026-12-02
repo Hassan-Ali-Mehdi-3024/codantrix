@@ -1,6 +1,8 @@
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"name": "codantrix-labs",
+	// Pinned 2026-09-24 so a login to another Cloudflare account can never deploy here.
+	"account_id": "d36d3eff86e424d9ae8543b9c3c632f9",
 	"main": "worker/index.ts",
 	"compatibility_date": "2026-02-03",
 	"compatibility_flags": [
@@ -14,6 +16,8 @@
 		"run_worker_first": [
 			"/api/*",
 			"/admin/writing/*",
+			"/admin/leads",
+			"/admin/leads/*",
 			"/writing/*",
 			"/writing",
 			"/sitemap.xml"
@@ -67,4 +71,8 @@
 	//   LLM_API_KEY     — Groq API key (OpenAI-compatible)
 	//   CALENDLY_TOKEN  — Calendly Personal Access Token (optional)
 	//   RESEND_API_KEY  — Resend API key for /writing magic-link auth (W1)
+	//                     Also (2026-09-23 brand shift): new-lead notification to
+	//                     contact@codantrix.com + lead confirmation, and the field
+	//                     notes double opt-in (/api/subscribe). Without it, leads
+	//                     are saved with no email and signups stay 'pending'.
 }

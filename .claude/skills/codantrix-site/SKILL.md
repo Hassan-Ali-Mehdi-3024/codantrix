@@ -5,6 +5,10 @@ description: Build pages for labs.codantrix.com that match the locked design sys
 
 # Codantrix Labs — site skill
 
+> **Positioning, 2026-12-02 (overrides the 2026-09-23 "open-book agent studio" shift):** Codantrix Labs is Hassan's independent AI lab. It builds and publishes its own projects and takes no client work: no booking, no scope calls, no pricing, no case studies of CodAgentic's systems. Earlier text in this file about services, booking or the studio is out of date.
+>
+> **Brand shift, 2026-09-23 (superseded).** Positioning was **"the open-book agent studio"** for operations leaders at property and field-service companies. Before writing any copy, read `brand/facts.md` (the single source of truth for every claim) and `brand/SHIFT-SPEC.md` (shared nav, footer, head, subscribe form). Where this skill and those files disagree, those files win.
+
 Locked design system, voice, and architecture for `labs.codantrix.com`. The site is a single-file static HTML page at `site/index.html`, served by Cloudflare Workers Static Assets. **The home page is the canonical reference. Match it.**
 
 ---
@@ -18,7 +22,7 @@ Locked design system, voice, and architecture for `labs.codantrix.com`. The site
 | Deploy | `npm run deploy` (= `wrangler deploy`). |
 | Routes | Folder-based: `site/index.html`, `site/book/index.html`, `site/privacy/index.html`, etc. `html_handling: auto-trailing-slash`. |
 | 404 | `site/404.html`, served by `not_found_handling: 404-page`. |
-| Assets | Only `site/assets/img/favicon.ico`. No PNGs. All visuals are inline SVG. |
+| Assets | Brand files live in `site/assets/brand/`: `favicon.svg` + `favicon.ico` (the C-node glyph), `apple-touch-icon.png`, `icon-192/512.png`, `mark.svg`, lockup SVGs, `email-mark.png`, `deploy-ladder.pdf`, and `og/<slug>.png` share images (1200×630). PNGs are allowed for share images and icons only. Every other visual is inline SVG. `site/site.webmanifest` is the manifest. |
 | Fonts | Outfit (display) + Poppins (body), via Google Fonts preconnect + stylesheet link. |
 | Worker code | `worker/index.ts` (dispatcher), `worker/routes/{chat,lead,health}.ts`, `worker/lib/{groq,tools,kb,db}.ts`, `worker/system-prompt.ts`, `worker/types.ts`. TypeScript, strict, `@cloudflare/workers-types`. |
 | Storage | D1 binding `DB` for runtime data (conversations, messages, leads). Schema in `schema/0001_init.sql`. Knowledge base (services, tiers, FAQ, contact) lives in `worker/lib/kb.ts`, NOT D1. |
@@ -32,6 +36,14 @@ The `feedback_never_ship.md` "no chatbot widgets" rule was lifted on **2026-04-2
 ---
 
 ## 2. Voice rules (LOCKED — see `project_content_ia.md` v1.0)
+
+### Locked copy (2026-09-23)
+- Positioning line: *We are the open-book agent studio for operations leaders at property and field-service companies who want to watch their AI work: live, measured, and theirs.*
+- Short descriptor: *The open-book agent studio.* Manifesto: *We end in a deploy, not a slide deck.*
+- Enemy: **demo-ware** (AI that dazzles in a meeting and never runs on Monday). Method: **the Deploy Ladder** (Map · Build · Wire · Ship; preview → staging → production behind flags). Moment: **First Flip**, "usually within ten working days". Never write "guaranteed".
+- Engagements: **First Agent** ($8K — 15K, 4 — 6 weeks) and **Production System** ($15K — 30K, 6 — 10 weeks). "Tier A / Tier B" are retired from visible copy.
+- Proof policy: no outcome number goes on the site without written client sign-off. Show the metric name plus "Number published when the client signs off." Removed values are kept in `brand/facts.md`.
+- Tribe vocabulary: work orders, tenant tickets, dispatch, callbacks, quotes, takeoffs, service calls.
 
 **Corporate site = first person plural "we".** Reserved exception: `/founder` page bio paragraphs use "I" (Hassan speaking).
 
@@ -49,7 +61,7 @@ The `feedback_never_ship.md` "no chatbot widgets" rule was lifted on **2026-04-2
 - Manifesto: **"We end in a deploy, not a slide deck."**
 
 ### Banned
-- "Transform", "leverage", "synergy", "AI-powered", "best-in-class", "cutting-edge", "industry-leading", "passion for innovation"
+- "Transform", "leverage", "synergy", "AI-powered", "best-in-class", "cutting-edge", "industry-leading", "passion for innovation", "unlock", "seamless", "revolutionize", "game-changer", "10x", "empower", "elevate", "innovative", "robust", "magic", "Vision to code"
 - Fake urgency, fake "trusted by", trillion-dollar rhetoric
 - Smiley feature lists ("Lightning-fast! Robust!")
 - Stock photos, fake logos, fake testimonials, fake metrics
@@ -81,7 +93,7 @@ The `feedback_never_ship.md` "no chatbot widgets" rule was lifted on **2026-04-2
 /* Ink (foreground) */
 --ink:       #ede5d6   (full)
 --ink-soft:  #a39d8e   (secondary)
---ink-faint: #5e584d   (tertiary, eyebrows, meta)
+--ink-faint: #958d80   (tertiary, eyebrows, meta; raised from #5e584d for contrast)
 
 /* Hairlines — translucent ink */
 --line:        rgba(237, 229, 214, 0.07)
@@ -162,28 +174,27 @@ Every component below exists in `site/index.html` — copy from there, don't rei
 ```html
 <div class="sysbar">
   <div class="wrap"><div class="row">
-    <div class="seg"><div class="pulse green"></div><span>System online · Lahore</span></div>
-    <div class="seg optional"><span>5 production deploys · Booking window: ...</span></div>
-    <div class="seg accent"><div class="pulse"></div><span>2 slots left this quarter</span></div>
+    <div class="seg"><div class="pulse green"></div><span>Based in Lahore · UTC+5</span></div>
+    <div class="seg optional"><span>5 systems shipped · Prices and method public</span></div>
+    <div class="seg accent"><div class="pulse"></div><span>Fixed scope · Fixed price</span></div>
   </div></div>
 </div>
 ```
-Update slots/deploys manually as state changes. The middle segment hides on `<720px` (`.seg.optional`).
+Facts only. No scarcity or capacity claims ("2 slots left") unless someone updates them weekly from a real count. The middle segment hides on `<720px` (`.seg.optional`).
 
 ### Nav
 Sticky, blurred, hairline-bottomed. Three flex children: wordmark, nav-links, nav-cta pill.
-- v1 nav links: `Services · Process · Work · Studio` + `Book a call →`
-- v2 (day 60) drop "Services" — covered by home page
-- v3 (month 4) restore "Services" + add "Writing"
+- Nav links (2026-09-23): `Method · Work · Open book · Writing · Studio` + `Book a call →`. Exact markup in `brand/SHIFT-SPEC.md`.
+- Five links overflow at 375px, so every page carries `@media (max-width: 420px) { nav.top .nav-links a { padding: 4px 3px; font-size: 12px; } }`.
 
 ### Wordmark (LOCKED)
 ```html
-<a href="#" class="wordmark">
-  <span class="logo-mark"><svg width="38" height="18" viewBox="0 0 2552.94 1200" aria-hidden="true"><use href="#i-logo"/></svg></span>
+<a href="/" class="wordmark">
+  <span class="logo-mark"><svg width="38" height="18" viewBox="0 0 2574.62 1200" aria-hidden="true"><use href="#i-logo"/></svg></span>
   <span>CODANTRIX <span class="sep">·</span> LABS</span>
 </a>
 ```
-Uppercase, letter-spacing 0.12em, font-size 14px, white-space: nowrap. The `·` is wrapped in `.sep` for accent color. Logo SVG **must** have explicit `width="38" height="18" viewBox="0 0 2552.94 1200"` attrs to avoid browser intrinsic-ratio fallback.
+Uppercase, letter-spacing 0.12em, font-size 14px, white-space: nowrap. The `·` is wrapped in `.sep` for accent color. Logo SVG **must** have explicit `width="38" height="18" viewBox="0 0 2574.62 1200"` attrs to avoid browser intrinsic-ratio fallback. The mark was redrawn on a 45° grid on 2026-09-23 (single path, 20 nodes). Masters and the construction sheet are in `~/Work/Codantrix/Designs/Codantrix Brand/logo/`. `brand/tools/swap_mark.py` re-applies it to every page if an old copy slips back in.
 
 ### Cards — DEPTH ONLY
 Codantrix cards have **no borders**. They're warm-dark gradient surfaces with multi-layer shadow stacks.
@@ -226,7 +237,7 @@ Semantic `<table class="compare">` with `<colgroup>`, `<thead>`, `<tbody>`. Feat
 `.final` with bottom-anchored radial glow (`::before`), giant 96px headline with `<span class="highlight">accent word</span>`, lede paragraph, two buttons (primary + ghost mailto).
 
 ### Footer
-4-col grid (2fr 1fr 1fr 1fr). Cols: about (wordmark + description), studio links, founder links, contact links. `.footer-bottom` legal strip + `.colophon` ("Set in Outfit & Poppins. Hand-built. Hosted on Cloudflare.").
+4-col grid (2fr 1fr 1fr 1fr). Cols: about (wordmark + open-book description), Studio (Method, Work, Open book, Studio, Brand), Field notes (Writing, Get field notes, RSS, Founder), Contact (email, Book a call, LinkedIn, Lahore). `.footer-bottom` legal strip + `.colophon` ("Set in Outfit & Poppins. Hand-built. Hosted on Cloudflare. We end in a deploy, not a slide deck.").
 **Important:** the footer link rule is scoped via `:not(.wordmark)` so the wordmark anchor keeps its inline-flex layout.
 
 ---
@@ -236,7 +247,7 @@ Semantic `<table class="compare">` with `<colgroup>`, `<thead>`, `<tbody>`. Feat
 All icons live as `<symbol id="i-*">` in a single `<svg width="0" height="0" style="position:absolute" aria-hidden="true">` block right after `<body>`. Reference with `<svg><use href="#i-arrow"/></svg>`.
 
 Existing symbols:
-- `i-logo` — Codantrix brand (viewBox 2552.94×1200)
+- `i-logo` — Codantrix brand mark (viewBox 2574.62×1200, redrawn 2026-09-23)
 - `i-arrow`, `i-check`, `i-x`, `i-tilde` — UI primitives
 - `i-compass`, `i-circuit`, `i-wire`, `i-ship` — process phases
 - `i-target`, `i-building`, `i-route`, `i-tools`, `i-cap`, `i-doc` — work card verticals
@@ -317,7 +328,9 @@ These bugs all happened during the home rebuild. Do not regress.
 
 ---
 
-## 12. Phasing (LOCKED — see `project_content_ia.md` §7)
+## 12. Phasing (superseded 2026-09-23)
+
+The brand shift shipped `/method`, `/open-book`, `/field-notes/*`, `/brand` and the full `/work` set at once, on Hassan's instruction. The table below is kept as history only.
 
 | Phase | Trigger | Pages |
 |---|---|---|
@@ -325,7 +338,7 @@ These bugs all happened during the home rebuild. Do not regress.
 | **v2** | Day 60 (after 2 Tier B clients delivered) | Add `/work` + 5 case studies, `/studio`, `/founder`, `/writing` index, first 3 posts |
 | **v3** | Month 4 (after first Tier A signed) | Add `/services/tier-a`, `/services/tier-b`, deeper `/process`, restructure nav |
 
-**Do not** ship v2 or v3 pages early. The phasing is a quality gate.
+Every page now needs: the spec head block (favicons, manifest, theme-color, `og:image` = `/assets/brand/og/<slug>.png`), the shared nav and footer, and, where it fits, the Field notes signup form (plain POST to `/api/subscribe`, no JS).
 
 ---
 
@@ -345,7 +358,10 @@ These bugs all happened during the home rebuild. Do not regress.
 |---|---|
 | Copy a component | `site/index.html` (~1100 lines, all components present) |
 | See current voice | `site/index.html` — every visible string |
-| See content & IA spec | User's auto-memory `project_content_ia.md` |
+| Every public fact | `brand/facts.md` |
+| Shared nav/footer/head/form markup | `brand/SHIFT-SPEC.md` |
+| Brand kit (mark, lockups, tokens, templates, docs) | `~/Work/Codantrix/Designs/Codantrix Brand/` and `/brand/` on the site |
+| See content & IA spec | User's auto-memory `project_content_ia.md` (pre-shift) |
 | See visual redesign spec | `project_visual_redesign.md` |
 | See full site map | `project_content_ia.md` §1 |
 | See the never-ship list | `feedback_never_ship.md` |

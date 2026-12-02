@@ -37,9 +37,9 @@ This means we sometimes look slow. A team that ships every Friday looks slower t
 We do not ship code we are ashamed of. The rule is about discipline, not recklessness. Feature flags, staged rollouts, and revert paths are part of the deploy. The requirement is that the code is behind a URL, not that every user sees it.
 :::
 
-## The three-tier deploy ladder
+## The three rungs of the Deploy Ladder
 
-When we kick off a Tier A engagement, we agree on a deploy ladder before any code is written:
+When we kick off an engagement, we agree on a deploy ladder before any code is written:
 
 1. Internal preview — every PR auto-deploys to a preview URL. Reviewers see it running before they review the diff.
 2. Staging on `main` — `main` auto-deploys to a staging URL with real data fixtures. If `main` is broken, staging is broken, and someone is on it.
@@ -51,11 +51,7 @@ Three URLs, three audiences, one branch policy. No flag = no merge.
 
 Customers usually expect a release. Big email, training session, “the new version is live.” We tell them on day one that there will be no big release, because there will be a hundred small ones, starting next week.
 
-This changes the relationship. Instead of negotiating a launch date six weeks out, we negotiate the *first* feature flag flip — usually within ten days. After that, we negotiate the second one. And the third. Customers who are used to release cycles take a few weeks to adjust. The ones who have lived through a slipped launch get it immediately.
-
-:::quote — Hamilton Helmer, on operating tempo
-The faster the loop, the harder it is for a competitor to read your moves before they are already in production.
-:::
+This changes the relationship. Instead of negotiating a launch date six weeks out, we negotiate the *first* feature flag flip — usually within ten working days of kickoff. We call it First Flip. After that, we negotiate the second one. And the third. Customers who are used to release cycles take a few weeks to adjust. The ones who have lived through a slipped launch get it immediately.
 
 ## The cost we accept
 

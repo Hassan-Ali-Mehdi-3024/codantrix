@@ -1,0 +1,23 @@
+# Retired 2 December 2026: Codantrix Labs became Hassan Ali Mehdi's independent lab (no client work).
+# Permanent redirects. The old pages are in the 2 Dec 2026 backup (see 03 Websites/labs.codantrix.com-changes-2026-12-02.md).
+/book /founder/ 301
+/book/ /founder/ 301
+/studio /founder/ 301
+/studio/ /founder/ 301
+/open-book / 301
+/open-book/ / 301
+/method / 301
+/method/ / 301
+/work/tenant-ops-copilot /work/ 301
+/work/tenant-ops-copilot/ /work/ 301
+/work/dispatch-agent /work/ 301
+/work/dispatch-agent/ /work/ 301
+/work/estimation-copilot /work/ 301
+/work/estimation-copilot/ /work/ 301
+/work/study-agent /work/ 301
+/work/study-agent/ /work/ 301
+/work/bilingual-doc-pipeline /work/ 301
+/work/bilingual-doc-pipeline/ /work/ 301
+/assets/brand/deploy-ladder.pdf / 301
+# Splat rules last (faster matching).
+/book/* /founder/ 301

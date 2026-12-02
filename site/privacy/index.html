@@ -6,8 +6,22 @@
 <title>Privacy — Codantrix Labs</title>
 <meta name="description" content="How Codantrix Labs handles personal information collected through labs.codantrix.com." />
 <meta name="robots" content="index, follow" />
-<link rel="icon" href="/assets/img/favicon.ico" />
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#0b0a08" />
+<meta property="og:image" content="https://labs.codantrix.com/assets/brand/og/privacy.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://labs.codantrix.com/assets/brand/og/privacy.png" />
 <link rel="canonical" href="https://labs.codantrix.com/privacy/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Codantrix Labs" />
+<meta property="og:title" content="Privacy — Codantrix Labs" />
+<meta property="og:description" content="How Codantrix Labs handles personal information: Field notes emails, comments, earlier enquiries, and your rights." />
+<meta property="og:url" content="https://labs.codantrix.com/privacy/" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -21,7 +35,7 @@
     --bg-elev: #131210;
     --ink: #ede5d6;
     --ink-soft: #a39d8e;
-    --ink-faint: #5e584d;
+    --ink-faint: #958d80;
     --line: rgba(237, 229, 214, 0.07);
     --line-strong: rgba(237, 229, 214, 0.13);
     --accent: #ff6b35;
@@ -110,7 +124,7 @@
   main.legal { flex: 1 0 auto; padding: clamp(64px, 9vw, 120px) 0 clamp(80px, 10vw, 140px); position: relative; }
   main.legal::before {
     content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-    width: 900px; height: 480px;
+    width: min(900px, 100%); height: 480px;
     background: radial-gradient(ellipse at center top, var(--accent-glow) 0%, transparent 60%);
     pointer-events: none; z-index: 0; filter: blur(80px); opacity: 0.35;
   }
@@ -188,24 +202,75 @@
   .legal-body ul li strong { color: var(--ink); font-weight: 500; }
   .legal-body ul li a { color: var(--accent); }
 
-  /* ============ FOOTER (compact for utility pages) ============ */
-  footer {
-    border-top: 1px solid var(--line);
-    background: var(--bg-deep);
-    padding: 40px 0 32px;
-    flex-shrink: 0;
+  /* ============ NAV LINKS ============ */
+  .nav-links { display: flex; gap: 30px; }
+  .nav-links a { font-family: var(--body); font-weight: 500; font-size: 14px; color: var(--ink-soft); transition: color 220ms ease; }
+  .nav-links a:hover { color: var(--ink); }
+  @media (max-width: 760px) { .nav-links { display: none; } }
+
+  /* ============ FOOTER (full, matches home) ============ */
+  footer { padding: 64px 0 40px; background: var(--bg-deep); flex-shrink: 0; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+  @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  .footer-grid .col h5 { font-family: var(--body); font-weight: 600; font-size: 11px; letter-spacing: 0.04em; color: var(--ink-faint); margin-bottom: 18px; }
+  .footer-grid .col a:not(.wordmark) { display: block; font-family: var(--body); font-weight: 400; font-size: 13px; color: var(--ink-soft); padding: 5px 0; transition: color 200ms; }
+  .footer-grid .col a:not(.wordmark):hover { color: var(--accent); }
+  .footer-grid .col .wordmark { font-size: 18px; color: var(--ink); padding: 0; }
+  .footer-grid .col.about p { color: var(--ink-soft); font-size: 13px; line-height: 1.7; max-width: 320px; margin-top: 14px; }
+  .footer-bottom {
+    padding-top: 26px;
+    background: linear-gradient(90deg, transparent 0%, rgba(237,229,214,0.08) 10%, rgba(237,229,214,0.08) 90%, transparent 100%) top no-repeat;
+    background-size: 100% 1px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
   }
-  footer .footer-bottom {
-    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-    font-family: var(--body); font-weight: 400; font-size: 12px;
-    color: var(--ink-faint);
+  .footer-bottom span, .footer-bottom a { font-family: var(--body); font-weight: 400; font-size: 11px; color: var(--ink-faint); }
+  .footer-bottom a:hover { color: var(--accent); }
+  .colophon {
+    margin-top: 32px; padding-top: 26px;
+    background: linear-gradient(90deg, transparent 0%, rgba(237,229,214,0.08) 10%, rgba(237,229,214,0.08) 90%, transparent 100%) top no-repeat;
+    background-size: 100% 1px;
+    font-family: var(--body); font-weight: 400; font-size: 11px; color: var(--ink-faint); line-height: 1.9;
   }
-  footer .footer-bottom a { color: var(--ink-soft); }
-  footer .footer-bottom a:hover { color: var(--accent); }
-  footer .colophon {
-    margin-top: 14px;
-    font-family: var(--body); font-weight: 400; font-size: 11px;
-    color: var(--ink-faint); opacity: 0.7;
+
+  /* Readable secondary text, visible navigation and keyboard access. */
+  :where(a, button, summary, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 5px;
+  }
+  :where(section[id], [id="choose-time"]) { scroll-margin-top: 110px; }
+  .metric-note, .illustrative-label {
+    display: block; font: 400 12px/1.5 var(--body);
+    color: var(--ink-soft); letter-spacing: 0; text-transform: none;
+  }
+  .metric-note { margin: -10px 0 20px; }
+  .illustrative-label { margin-top: 8px; }
+  .sysbar .seg span { font-size: 12px; }
+  @media (max-width: 760px) {
+    nav.top .row { flex-wrap: wrap; gap: 8px 12px; padding: 12px 0 6px; }
+    nav.top .wordmark { font-size: 11px; letter-spacing: 0.08em; gap: 8px; }
+    nav.top .logo-mark svg { width: 30px; height: 15px; }
+    nav.top .nav-cta { padding: 11px 13px; font-size: 12px; min-height: 44px; }
+    nav.top .nav-links {
+      display: flex; order: 3; flex: 1 0 100%; justify-content: space-between; gap: 4px;
+    }
+    nav.top .nav-links a {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 4px 9px; font-size: 13px;
+    }
+    .sysbar .row { flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+    .sysbar .seg span { font-size: 11px; }
+    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 22px; }
+    .footer-grid .col { min-width: 0; }
+    .footer-grid .col.about, .footer-grid .col:last-child { grid-column: 1 / -1; }
+    .footer-grid .col a:not(.wordmark) { overflow-wrap: anywhere; }
+    :where(section[id], [id="choose-time"]) { scroll-margin-top: 135px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  /* Five nav links on narrow phones: tighten so the row never overflows. */
+  @media (max-width: 420px) {
+    nav.top .nav-links a { padding: 4px 3px; font-size: 12px; }
   }
 </style>
 </head>
@@ -215,8 +280,8 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-logo" viewBox="0 0 2552.94 1200">
-      <path fill="currentColor" d="M284.95,86.06c211.74-136.1,510.58-107.03,696.75,60.72,37.29,34.43,75.02,68.41,109.45,105.78,28.88,30.4,63.22,55.98,85.93,91.83-47.39,50.34-94.07,103.19-151.39,142.44-68.67-61.88-127.87-134.04-200.92-191.18-83.7-64.38-196.01-94.34-299.91-71.71-153.89,23.16-283.1,154.87-307.24,307.87-4.38,65.01-7.69,132.43,13.59,195.02,38.99,120.54,144.23,219.17,268.7,245.54,113.47,28.79,239.2-8.05,323.7-88.17,59.2-56.96,116.69-115.8,175.44-173.2,14.31-13.59,27-28.79,37.56-45.51-107.12-7.78-214.07,4.83-321.01,4.65-21.91,11.71-33,38.27-56.33,49.09-46.41,22.18-109.09,14.66-143.79-25.13-44.53-47.39-46.05-132.61,3.04-177.32,33-30.67,83.61-44.89,125.99-25.66,35.14,10.82,59.11,40.33,77.88,70.46,131.09,2.24,262.18,2.41,393.26,2.32,35.77,4.74,55.44-30.4,79.23-50.61,111.59-105.96,213.89-221.13,323.7-328.97,65.1-66.8,145.4-118.12,232.76-150.4,160.51-53.29,345.51-46.14,493.86,39.08,133.95,71.27,232.22,200.03,280.86,342.38,34.43,112.04,34.96,233.65,6.35,347.03-18.96,66.53-50.43,129.21-88.61,186.71-92.28,125.81-232.76,218.81-388.44,241.61-148.97,28.61-306.08-10.91-431.8-93.53-65.99-42.74-118.66-101.94-174.55-156.57-26.11-27.45-55.71-51.86-79.05-82-7.24-17.88,9.12-31.48,19.67-43.37,39.43-39.88,77.88-80.92,122.68-114.9,31.48,33.44,62.5,67.42,95.95,98.99,59.64,57.23,115.8,122.77,193.95,155.41,64.2,30.76,136.63,35.95,206.65,28.97,134.58-21.01,258.06-114.99,305.72-243.93,25.66-61.97,26.02-130.64,20.57-196.54-10.55-93.62-65.63-176.33-134.4-238.21-73.68-59.55-168.55-92.1-263.25-89.51-74.04,6.71-148.26,27.45-208.61,72.16-57.05,43.55-106.05,96.48-157.02,146.74-33.08,34.25-69.03,65.72-99.34,102.56,123.4.8,246.89,2.59,370.28-.36,21.37-38.54,57.14-74.49,104.35-73.95,55.89-7.06,107.93,32.28,127.33,83.07,7.33,40.15,7.15,86.65-22.89,118.12-41.76,57.76-136.18,62.06-184.29,10.37-10.91-10.91-19.67-23.79-28.79-36.21-139.85-3.67-279.52,5.45-419.37,2.32-24.41-.18-52.94-3.13-69.03,19.4-80.39,86.47-166.86,166.86-248.32,252.43-71.09,69.03-137.62,144.86-222.12,198.24-65.19,37.56-136.1,67.87-211.12,77.79-53.65,4.2-107.57,3.93-161.22,1.25C240.78,1161.95,18.22,922.93,1.41,656.91c-1.52-50.52-2.95-101.4,2.24-151.83C26.53,332.05,135.71,174.94,284.95,86.06Z"/>
+    <symbol id="i-logo" viewBox="0 0 2574.62 1200">
+      <path fill="currentColor" d="M1168.01 319.48L1024.27 175.74A600 600 0 1 0 1024.27 1024.26L1711.57 336.96A372 372 0 1 1 1711.57 863.04L1567.83 719.3L1406.61 880.52L1550.35 1024.26A600 600 0 1 0 1550.35 175.74L863.05 863.04A372 372 0 1 1 863.05 336.96L1006.79 480.7ZM600 549.84V650.16H1974.62V549.84ZM472.32 600A127.68 127.68 0 1 0 727.68 600A127.68 127.68 0 1 0 472.32 600ZM1846.94 600A127.68 127.68 0 1 0 2102.3 600A127.68 127.68 0 1 0 1846.94 600Z"/>
     </symbol>
   </defs>
 </svg>
@@ -225,9 +290,9 @@
 <div class="sysbar">
   <div class="wrap">
     <div class="row">
-      <div class="seg"><div class="pulse green"></div><span>System online · Lahore</span></div>
+      <div class="seg"><div class="pulse green"></div><span>Based in Lahore · UTC+5</span></div>
       <div class="seg optional"><span>Privacy policy</span></div>
-      <div class="seg accent"><span>Effective 25 April 2026</span></div>
+      <div class="seg accent"><span>Effective 2 December 2026</span></div>
     </div>
   </div>
 </div>
@@ -237,10 +302,16 @@
   <div class="wrap">
     <div class="row">
       <a href="/" class="wordmark">
-        <span class="logo-mark"><svg width="38" height="18" viewBox="0 0 2552.94 1200" aria-hidden="true"><use href="#i-logo"/></svg></span>
+        <span class="logo-mark"><svg width="38" height="18" viewBox="0 0 2574.62 1200" aria-hidden="true"><use href="#i-logo"/></svg></span>
         <span>CODANTRIX <span class="sep">·</span> LABS</span>
       </a>
-      <a href="/book/" class="nav-cta">Book a call <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <div class="nav-links">
+        <a href="/work/">Work</a>
+        <a href="/#research">Research</a>
+        <a href="/writing/">Writing</a>
+        <a href="/founder/">Founder</a>
+      </div>
+      <a href="https://hassanalimehdi.com/about/" class="nav-cta">hassanalimehdi.com <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </nav>
@@ -254,75 +325,125 @@
       <span class="name">Legal · Privacy</span>
     </div>
     <h1 class="legal-title">Privacy.</h1>
-    <p class="meta-line">Effective <strong>25 April 2026</strong> · Codantrix Labs · SECP-registered in Pakistan</p>
+    <p class="meta-line">Effective <strong>2 December 2026</strong> · Codantrix Labs · SECP-registered in Pakistan</p>
 
     <div class="legal-body">
-      <p>This page explains what personal information we collect through <strong>labs.codantrix.com</strong>, how we use it, and your choices. We're a small studio, so this is a short page.</p>
+      <p>This page explains what personal information we collect through <strong>labs.codantrix.com</strong>, how we use it, and your choices. Codantrix Labs is a one-person lab, so this is a short page in plain language.</p>
 
       <h2>1. Who we are</h2>
-      <p>Codantrix Labs is an engineering studio registered with the Securities and Exchange Commission of Pakistan (SECP). The data controller is the studio itself. The contact for any privacy question is <a href="mailto:contact@codantrix.com">contact@codantrix.com</a>.</p>
+      <p>Codantrix Labs is the independent AI lab of Hassan Ali Mehdi, registered with the Securities and Exchange Commission of Pakistan (SECP). The data controller is Codantrix Labs. The contact for any privacy question is <a href="mailto:contact@codantrix.com">contact@codantrix.com</a>.</p>
 
       <h2>2. What we collect</h2>
       <ul>
-        <li><strong>Contact form submissions.</strong> When you fill in a form on this site (scope request, email signup, etc.) we collect the fields you submit — typically name, email, company, and a free-text message.</li>
-        <li><strong>Calendly bookings.</strong> Our scheduling page is hosted by Calendly. When you book a call we receive your name, email, time zone, and any answers you provide on Calendly's form. Calendly's own privacy policy applies to the booking flow itself.</li>
-        <li><strong>Email correspondence.</strong> If you email us, we keep that thread for as long as the engagement (or follow-up window) is active.</li>
-        <li><strong>Aggregated traffic data.</strong> Our hosting provider (Cloudflare) records standard server-side analytics — country, request count, response codes. No cookies, no fingerprinting, no third-party trackers.</li>
-        <li><strong>Chat conversations on /book.</strong> The scope-call assistant logs your messages and our replies to a database we control, so we can pick up where we left off and so the founder can review what visitors are asking about. We do not share these logs.</li>
+        <li><strong>Earlier enquiries.</strong> Until 2 December 2026 this site had a chat assistant and a follow-up form for project enquiries. Both are gone; the records they created are kept and deleted as section 8 says. Section 4 covers them.</li>
+        <li><strong>Field notes sign-ups.</strong> Your email address and a record of your consent. Section 3 covers this in full.</li>
+        <li><strong>Comments on writing posts.</strong> If you comment on a post under /writing, we store your name, your email address (never displayed), your comment, your country and your browser's user-agent string. We send one email to verify your address, and that verification lasts 90 days.</li>
+        <li><strong>Email correspondence.</strong> If you email us, we keep that thread for as long as the conversation is active.</li>
+        <li><strong>Aggregated traffic data.</strong> Our hosting provider (Cloudflare) records standard server-side analytics: country, request count, response codes. No cookies, no fingerprinting, no third-party trackers.</li>
       </ul>
 
-      <h2>3. What we do not collect</h2>
+      <h2>3. Field notes emails</h2>
+      <p>Field notes is the lab's monthly email. It is opt-in only: you get it because you asked for it, and never because you sent an enquiry.</p>
+      <ul>
+        <li><strong>What we store.</strong> Your email address, the page you signed up on, the times you signed up, confirmed and (if you do) unsubscribed, and your consent status: pending, confirmed or unsubscribed.</li>
+        <li><strong>Double opt-in.</strong> After you sign up we send you one confirmation email. Until you click its link your address stays pending, and we send you nothing else.</li>
+        <li><strong>One-click unsubscribe.</strong> Every Field notes email carries a one-click unsubscribe link. It takes effect straight away.</li>
+        <li><strong>Deletion on request.</strong> After you unsubscribe we keep your address marked as unsubscribed, only so we never email you again. To remove it entirely, email <a href="mailto:contact@codantrix.com">contact@codantrix.com</a> and we will delete the record.</li>
+        <li><strong>Nothing else.</strong> We use your address only to send Field notes. We don't sell it, share it, or add it to any other list.</li>
+      </ul>
+
+      <h2>4. Earlier enquiries (until 2 December 2026)</h2>
+      <ul>
+        <li><strong>What exists.</strong> Before 2 December 2026, a chat assistant and a follow-up form on this site took project enquiries. They stored your messages and the assistant's replies, the page, your country (two letters, from Cloudflare), your browser's user-agent string, timestamps, and any email address, name and note you gave. To write each reply, the conversation text was sent to a third-party language-model provider.</li>
+        <li><strong>What happens now.</strong> Both were removed from the site. We use those records only to answer the person who sent them, never for Field notes or marketing, and delete them on the schedule in section 8.</li>
+        <li><strong>Abuse protection.</strong> We use your IP address to rate-limit requests to the site's remaining forms.</li>
+      </ul>
+
+      <h2>5. What we do not collect</h2>
       <ul>
         <li>No third-party cookies or marketing pixels.</li>
         <li>No client-side analytics SDKs.</li>
         <li>No retargeting or ad-network identifiers.</li>
-        <li>No payment information on this domain — payments happen by invoice, off-site.</li>
+        <li>No payment information.</li>
       </ul>
 
-      <h2>4. How we use it</h2>
+      <h2>6. How we use it</h2>
       <ul>
-        <li>To reply to your inquiry and run a scope call.</li>
-        <li>To send follow-up emails directly tied to that conversation.</li>
-        <li>To keep records of engagements we've had — internal CRM, no third-party sharing.</li>
+        <li>To reply to your email or an earlier enquiry.</li>
+        <li>To send Field notes, only if you signed up and confirmed.</li>
+        <li>To show and moderate comments on writing posts.</li>
       </ul>
       <p>We do not sell, rent, or trade personal information. We do not send marketing email to people who haven't asked for it.</p>
 
-      <h2>5. Where data is stored</h2>
-      <p>Our website and its small backend run on Cloudflare (Workers, D1, R2). Email runs on Google Workspace. Calendly handles its own data per its privacy policy. Files and notes related to engagements live on Google Workspace and a small set of standard SaaS tools (Notion, GitHub). All providers are well-known SaaS vendors with their own privacy and security commitments.</p>
+      <h2>7. Where data is stored</h2>
+      <p>Our website and its small backend run on Cloudflare (Workers, D1, R2). Emails the site sends, such as confirmation and verification emails, go through our email delivery provider, Resend. Replies from the earlier chat assistant were generated by a third-party language-model provider. Our own email runs on Google Workspace. Files and notes live on Google Workspace and a small set of standard SaaS tools (Notion, GitHub). All providers are well-known vendors with their own privacy and security commitments.</p>
 
-      <h2>6. How long we keep it</h2>
-      <p>Inquiry data: up to 24 months from last contact, then deleted. Engagement data: kept as long as commercially or legally required (typically 7 years for tax purposes), then deleted. Chat conversation logs: 12 months from last activity, then deleted.</p>
+      <h2>8. How long we keep it</h2>
+      <ul>
+        <li><strong>Inquiries and leads:</strong> up to 24 months from last contact, then deleted.</li>
+        <li><strong>Earlier chat assistant conversations:</strong> 12 months from last activity, then deleted.</li>
+        <li><strong>Field notes:</strong> while you're subscribed. After you unsubscribe, only the unsubscribed record, until you ask us to delete it.</li>
+        <li><strong>Comment email verification:</strong> 90 days.</li>
+        <li><strong>Records of past client work:</strong> as long as commercially or legally required (typically 7 years for tax purposes), then deleted.</li>
+      </ul>
 
-      <h2>7. Your rights</h2>
+      <h2>9. Your rights</h2>
       <p>You can ask us, in writing, to:</p>
       <ul>
         <li>Tell you what data we hold about you.</li>
         <li>Correct anything that's wrong.</li>
         <li>Delete your data, subject to legal retention requirements.</li>
-        <li>Stop emailing you.</li>
+        <li>Stop emailing you. For Field notes, the unsubscribe link in any email does this at once.</li>
       </ul>
       <p>Email <a href="mailto:contact@codantrix.com">contact@codantrix.com</a> with the request. We aim to reply within 14 days.</p>
 
-      <h2>8. Children</h2>
+      <h2>10. Children</h2>
       <p>This site is not directed at children under 16. We do not knowingly collect data from anyone under that age.</p>
 
-      <h2>9. Changes</h2>
-      <p>If we change this policy we'll update the "effective" date at the top. Material changes will be flagged on the home page for at least 30 days.</p>
+      <h2>11. Changes</h2>
+      <p>If we change this policy we'll update the "effective" date at the top. Material changes will be flagged on the home page for at least 30 days. The 2 December 2026 update records that the chat assistant, the enquiry form and the Calendly scheduling link were removed. The 23 September 2026 update added Field notes.</p>
 
-      <h2>10. Contact</h2>
+      <h2>12. Contact</h2>
       <p>Anything privacy-related goes to <a href="mailto:contact@codantrix.com">contact@codantrix.com</a>. We read every email.</p>
     </div>
   </div>
 </main>
 
-<!-- FOOTER (compact for utility pages) -->
+<!-- FOOTER -->
 <footer>
   <div class="wrap">
+    <div class="footer-grid">
+      <div class="col about">
+        <a href="/" class="wordmark">
+          <span class="logo-mark"><svg width="38" height="18" viewBox="0 0 2574.62 1200" aria-hidden="true"><use href="#i-logo"/></svg></span>
+          <span>CODANTRIX <span class="sep">·</span> LABS</span>
+        </a>
+        <p>The independent AI lab of Hassan Ali Mehdi, an AI engineer in Lahore, Pakistan. Since 2023. Projects built and published in the open.</p>
+      </div>
+      <div class="col">
+        <h5>Lab</h5>
+        <a href="/work/">Work</a>
+        <a href="/#research">Research</a>
+        <a href="/founder/">Founder</a>
+        <a href="/brand/">Brand</a>
+      </div>
+      <div class="col">
+        <h5>Field notes</h5>
+        <a href="/writing/">Writing</a>
+        <a href="/field-notes/">Get field notes</a>
+        <a href="/writing/rss.xml">RSS</a>
+      </div>
+      <div class="col">
+        <h5>Elsewhere</h5>
+        <a href="https://hassanalimehdi.com/about/">hassanalimehdi.com</a>
+        <a href="https://www.linkedin.com/in/hassan-ali-mehdi">LinkedIn</a>
+        <a href="https://github.com/Hassan-Ali-Mehdi-3024">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=Ht7rA5kAAAAJ">Google Scholar</a>
+      </div>
+    </div>
     <div class="footer-bottom">
-      <span>© 2026 Codantrix Labs · SECP-registered in Pakistan</span>
-      <span>
-        <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="mailto:contact@codantrix.com">contact@codantrix.com</a>
-      </span>
+      <span>© 2026 Codantrix Labs · SECP-registered in Pakistan · <a href="mailto:contact@codantrix.com">contact@codantrix.com</a></span>
+      <span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
     </div>
     <div class="colophon">Set in Outfit &amp; Poppins. Hand-built. Hosted on Cloudflare.</div>
   </div>

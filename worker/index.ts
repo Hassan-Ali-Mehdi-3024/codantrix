@@ -32,13 +32,24 @@ import {
   handleAdminCommentReject,
   handleAdminCommentsList,
 } from "./routes/admin-comments";
+import {
+  handleSubscribe,
+  handleSubscribeConfirm,
+  handleSubscribeUnsubscribe,
+} from "./routes/subscribe";
+import {
+  handleAdminLeadDetail,
+  handleAdminLeadSave,
+  handleAdminLeadsList,
+} from "./routes/admin-leads";
 import { handlePreflight, withCors } from "./lib/cors";
 
 /**
  * Codantrix Labs Worker — main fetch dispatcher.
  *
- * /api/*  → JSON endpoints (chat, lead, auth, writing helpers, comments)
+ * /api/*  → JSON endpoints (chat, lead, subscribe, auth, writing helpers, comments)
  * /admin/writing/*  → admin UI (W2)
+ * /admin/leads/*  → leads CRM (brand shift, O1 + O7)
  * /writing/*  → public blog (W3)
  * /sitemap.xml  → dynamic sitemap including writing posts
  * everything else → ASSETS fall-through
@@ -64,7 +75,19 @@ export default {
       return withCors(await handleChat(request, env, ctx), request);
     }
     if (pathname === "/api/lead" && method === "POST") {
-      return withCors(await handleLead(request, env), request);
+      return withCors(await handleLead(request, env, ctx), request);
+    }
+
+    // ---- field notes list (brand shift, O3) ----
+    if (pathname === "/api/subscribe" && method === "POST") {
+      return withCors(await handleSubscribe(request, env), request);
+    }
+    if (pathname === "/api/subscribe/confirm" && method === "GET") {
+      // Opened from an email link — no CORS wrap.
+      return handleSubscribeConfirm(request, env);
+    }
+    if (pathname === "/api/subscribe/unsubscribe" && (method === "GET" || method === "POST")) {
+      return handleSubscribeUnsubscribe(request, env);
     }
 
     // ---- /writing magic-link auth (W1) ----
@@ -138,6 +161,22 @@ export default {
         if (action === "approve") return await handleAdminCommentApprove(request, env, id);
         if (action === "reject") return await handleAdminCommentReject(request, env, id);
         if (action === "delete") return await handleAdminCommentDelete(request, env, id);
+      }
+    }
+
+    // ---- leads CRM (brand shift, O1 + O7) ----
+    if (pathname === "/admin/leads" || pathname === "/admin/leads/") {
+      if (method === "GET") return await handleAdminLeadsList(request, env);
+      return methodNotAllowed();
+    }
+    {
+      const m = /^\/admin\/leads\/(\d{1,10})\/?$/.exec(pathname);
+      if (m) {
+        const id = Number(m[1]);
+        if (!Number.isFinite(id) || id <= 0) return notFound();
+        if (method === "GET") return await handleAdminLeadDetail(request, env, id);
+        if (method === "POST") return await handleAdminLeadSave(request, env, id);
+        return methodNotAllowed();
       }
     }
 

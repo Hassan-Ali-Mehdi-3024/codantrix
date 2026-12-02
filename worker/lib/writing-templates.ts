@@ -10,6 +10,12 @@
  * we can safely embed it inside .prose.
  *
  * Comments markup in renderPostPage() is wired to /api/comments/* in W4.
+ *
+ * Brand shift (2026-09-23, brand/SHIFT-SPEC.md): shared nav, footer and head
+ * additions; the Field notes signup form (plain POST to /api/subscribe) at the
+ * end of every post and on the index; a visible RSS link. The few rules the
+ * signup form and new chrome need live in SHIFT_CSS below (inline, like
+ * PRISM_HEAD) so /assets/css/writing.css doesn't have to change.
  */
 
 import { escapeHtml } from "./markdown";
@@ -29,8 +35,16 @@ interface PageMeta {
   extraHead?: string;
 }
 
+const DEFAULT_OG_IMAGE = "https://labs.codantrix.com/assets/brand/og/writing.png";
+
 function head(meta: PageMeta): string {
-  const ogImage = meta.ogImage ?? "https://labs.codantrix.com/og.png";
+  const ogImage = meta.ogImage ?? DEFAULT_OG_IMAGE;
+  // The branded OG card is 1200×630. A post's own cover is 1600×900, so the
+  // size tags are only emitted for the default.
+  const ogSize = meta.ogImage
+    ? ""
+    : `<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">`;
   const robots = meta.noindex ? "noindex,nofollow" : "index,follow";
   const article = meta.publishedTime
     ? `<meta property="article:published_time" content="${escapeHtml(new Date(meta.publishedTime).toISOString())}">`
@@ -46,16 +60,23 @@ function head(meta: PageMeta): string {
 <meta property="og:description" content="${escapeHtml(meta.description)}">
 <meta property="og:url" content="${escapeHtml(meta.canonical)}">
 <meta property="og:image" content="${escapeHtml(ogImage)}">
+${ogSize}
 <meta property="og:type" content="${meta.ogType ?? "website"}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${escapeHtml(ogImage)}">
 <meta name="robots" content="${robots}">
 <link rel="canonical" href="${escapeHtml(meta.canonical)}">
-<link rel="icon" href="/assets/img/favicon.ico">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0b0a08">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/writing.css">
 <link rel="alternate" type="application/rss+xml" title="Codantrix Labs — Writing" href="/writing/rss.xml">
+${SHIFT_CSS}
 ${article}
 ${meta.extraHead ?? ""}
 </head>
@@ -79,77 +100,139 @@ const PRISM_HEAD = `<link rel="preconnect" href="https://cdnjs.cloudflare.com">
   .prose :not(pre) > code[class*="language-"], .prose code[class*="language-"] { background: var(--surface-2); padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; }
 </style>`;
 
+// Chrome + signup-form rules that /assets/css/writing.css doesn't carry.
+// Tokens are the ones writing.css defines on :root.
+const SHIFT_CSS = `<style>
+  .nav-cta { white-space: nowrap; }
+  .nav-cta svg { display: block; }
+  /* Phone nav, mirrored from the home page: compact wordmark + CTA, links on their own row. */
+  @media (max-width: 760px) {
+    nav.top .row { flex-wrap: wrap; gap: 8px 12px; padding: 12px 0 6px; }
+    nav.top .wordmark { font-size: 11px; letter-spacing: 0.08em; gap: 8px; }
+    nav.top .logo-mark svg { width: 30px; height: 15px; }
+    nav.top .nav-cta { padding: 11px 13px; font-size: 12px; min-height: 44px; }
+    nav.top .nav-links { display: flex; order: 3; flex: 1 0 100%; justify-content: space-between; gap: 4px; }
+    nav.top .nav-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 6px; font-size: 13px; white-space: nowrap; }
+  }
+  /* writing.css styles every footer link as display:block; keep the wordmark inline-flex (SKILL.md §11.3). */
+  .footer-grid .col .wordmark { display: inline-flex; font-size: 14px; color: var(--ink); padding: 0; }
+  .subscribe-section { padding: clamp(40px, 6vw, 72px) 0; }
+  .subscribe-card { background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%); border-radius: var(--r-lg); padding: clamp(22px, 3.4vw, 36px); box-shadow: inset 0 1px 0 rgba(237, 229, 214, 0.07), 0 1px 2px rgba(0,0,0,0.5), 0 8px 24px -8px rgba(0,0,0,0.4), 0 24px 48px -20px rgba(0,0,0,0.5); }
+  .subscribe { position: relative; margin: 0; }
+  .subscribe .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .subscribe .sub-label { display: block; font-family: var(--display); font-weight: 500; font-size: clamp(18px, 2vw, 22px); line-height: 1.35; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 16px; max-width: 46ch; }
+  .subscribe .sub-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .subscribe .sub-input { flex: 1 1 240px; min-width: 0; font-family: var(--body); font-size: 15px; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 999px; padding: 13px 20px; box-shadow: inset 0 1px 2px rgba(0,0,0,0.4); }
+  .subscribe .sub-input::placeholder { color: var(--ink-faint); }
+  .subscribe .sub-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+  .subscribe .btn { font-family: var(--body); font-weight: 500; font-size: 14px; padding: 13px 24px; border-radius: 999px; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: all 240ms ease; }
+  .subscribe .btn.primary { background: var(--accent); color: var(--bg); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 20px -4px rgba(255, 107, 53, 0.4); }
+  .subscribe .btn.primary:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 28px -4px rgba(255, 107, 53, 0.5); }
+  .sub-alt { margin-top: 14px; font-size: 13px; color: var(--ink-soft); }
+  .sub-alt a, .rss-link { color: var(--accent); }
+  .sub-alt a:hover, .rss-link:hover { color: var(--ink); }
+  @media (max-width: 520px) { .subscribe .btn { width: 100%; justify-content: center; } }
+</style>`;
+
 function logoSprite(): string {
   return `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
-  <symbol id="i-logo" viewBox="0 0 2552.94 1200">
-    <path fill="currentColor" d="M284.95,86.06c211.74-136.1,510.58-107.03,696.75,60.72,37.29,34.43,75.02,68.41,109.45,105.78,28.88,30.4,63.22,55.98,85.93,91.83-47.39,50.34-94.07,103.19-151.39,142.44-68.67-61.88-127.87-134.04-200.92-191.18-83.7-64.38-196.01-94.34-299.91-71.71-153.89,23.16-283.1,154.87-307.24,307.87-4.38,65.01-7.69,132.43,13.59,195.02,38.99,120.54,144.23,219.17,268.7,245.54,113.47,28.79,239.2-8.05,323.7-88.17,59.2-56.96,116.69-115.8,175.44-173.2,14.31-13.59,27-28.79,37.56-45.51-107.12-7.78-214.07,4.83-321.01,4.65-21.91,11.71-33,38.27-56.33,49.09-46.41,22.18-109.09,14.66-143.79-25.13-44.53-47.39-46.05-132.61,3.04-177.32,33-30.67,83.61-44.89,125.99-25.66,35.14,10.82,59.11,40.33,77.88,70.46,131.09,2.24,262.18,2.41,393.26,2.32,35.77,4.74,55.44-30.4,79.23-50.61,111.59-105.96,213.89-221.13,323.7-328.97,65.1-66.8,145.4-118.12,232.76-150.4,160.51-53.29,345.51-46.14,493.86,39.08,133.95,71.27,232.22,200.03,280.86,342.38,34.43,112.04,34.96,233.65,6.35,347.03-18.96,66.53-50.43,129.21-88.61,186.71-92.28,125.81-232.76,218.81-388.44,241.61-148.97,28.61-306.08-10.91-431.8-93.53-65.99-42.74-118.66-101.94-174.55-156.57-26.11-27.45-55.71-51.86-79.05-82-7.24-17.88,9.12-31.48,19.67-43.37,39.43-39.88,77.88-80.92,122.68-114.9,31.48,33.44,62.5,67.42,95.95,98.99,59.64,57.23,115.8,122.77,193.95,155.41,64.2,30.76,136.63,35.95,206.65,28.97,134.58-21.01,258.06-114.99,305.72-243.93,25.66-61.97,26.02-130.64,20.57-196.54-10.55-93.62-65.63-176.33-134.4-238.21-73.68-59.55-168.55-92.1-263.25-89.51-74.04,6.71-148.26,27.45-208.61,72.16-57.05,43.55-106.05,96.48-157.02,146.74-33.08,34.25-69.03,65.72-99.34,102.56,123.4.8,246.89,2.59,370.28-.36,21.37-38.54,57.14-74.49,104.35-73.95,55.89-7.06,107.93,32.28,127.33,83.07,7.33,40.15,7.15,86.65-22.89,118.12-41.76,57.76-136.18,62.06-184.29,10.37-10.91-10.91-19.67-23.79-28.79-36.21-139.85-3.67-279.52,5.45-419.37,2.32-24.41-.18-52.94-3.13-69.03,19.4-80.39,86.47-166.86,166.86-248.32,252.43-71.09,69.03-137.62,144.86-222.12,198.24-65.19,37.56-136.1,67.87-211.12,77.79-53.65,4.2-107.57,3.93-161.22,1.25C240.78,1161.95,18.22,922.93,1.41,656.91c-1.52-50.52-2.95-101.4,2.24-151.83C26.53,332.05,135.71,174.94,284.95,86.06Z"/>
+  <symbol id="i-logo" viewBox="0 0 2574.62 1200">
+    <path fill="currentColor" d="M1168.01 319.48L1024.27 175.74A600 600 0 1 0 1024.27 1024.26L1711.57 336.96A372 372 0 1 1 1711.57 863.04L1567.83 719.3L1406.61 880.52L1550.35 1024.26A600 600 0 1 0 1550.35 175.74L863.05 863.04A372 372 0 1 1 863.05 336.96L1006.79 480.7ZM600 549.84V650.16H1974.62V549.84ZM472.32 600A127.68 127.68 0 1 0 727.68 600A127.68 127.68 0 1 0 472.32 600ZM1846.94 600A127.68 127.68 0 1 0 2102.3 600A127.68 127.68 0 1 0 1846.94 600Z"/>
   </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </defs>
 </svg>`;
 }
 
+// Facts only (brand/facts.md); no dates or availability claims that go stale.
 function sysbar(): string {
   return `<div class="sysbar"><div class="wrap"><div class="row">
-  <div class="seg accent"><span class="pulse"></span><span>CODANTRIX LABS · WRITING</span></div>
-  <div class="seg optional"><span>Lahore · UTC+5</span></div>
-  <div class="seg"><span class="pulse green"></span><span>OPEN FOR JUNE 2026</span></div>
+  <div class="seg"><span class="pulse green"></span><span>Based in Lahore · UTC+5</span></div>
+  <div class="seg optional"><span>Field notes, monthly</span></div>
+  <div class="seg accent"><span class="pulse"></span><span>Independent AI lab · Since 2023</span></div>
 </div></div></div>`;
 }
 
 function nav(active: "writing" | "none" = "writing"): string {
-  return `<nav class="top"><div class="wrap"><div class="row">
-  <a href="/" class="wordmark">
-    <span class="logo-mark"><svg width="38" height="18" viewBox="0 0 2552.94 1200" aria-hidden="true"><use href="#i-logo"/></svg></span>
-    <span>CODANTRIX <span class="sep">·</span> LABS</span>
-  </a>
-  <div class="nav-links">
-    <a href="/studio/">Studio</a>
-    <a href="/work/">Work</a>
-    <a href="/writing/" class="${active === "writing" ? "active" : ""}">Writing</a>
-    <a href="/founder/">Founder</a>
+  return `<nav class="top">
+  <div class="wrap">
+    <div class="row">
+      <a href="/" class="wordmark">
+        <span class="logo-mark"><svg width="38" height="18" viewBox="0 0 2574.62 1200" aria-hidden="true"><use href="#i-logo"/></svg></span>
+        <span>CODANTRIX <span class="sep">·</span> LABS</span>
+      </a>
+      <div class="nav-links">
+        <a href="/work/">Work</a>
+        <a href="/#research">Research</a>
+        <a href="/writing/"${active === "writing" ? ` class="active" aria-current="page"` : ""}>Writing</a>
+        <a href="/founder/">Founder</a>
+      </div>
+      <a href="https://hassanalimehdi.com/about/" class="nav-cta">hassanalimehdi.com <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
   </div>
-  <a href="/book/" class="nav-cta">Book a call →</a>
-</div></div></nav>`;
+</nav>`;
 }
 
 function footer(): string {
-  return `<footer><div class="wrap">
-  <div class="footer-grid">
-    <div class="col about">
-      <a href="/" class="wordmark">
-        <span class="logo-mark"><svg width="38" height="18" viewBox="0 0 2552.94 1200" aria-hidden="true"><use href="#i-logo"/></svg></span>
-        <span>CODANTRIX <span class="sep">·</span> LABS</span>
-      </a>
-      <p>Production agentic systems studio. Founded 2023 in Lahore. Working with teams across US and EU time zones.</p>
+  return `<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="col about">
+        <a href="/" class="wordmark">
+          <span class="logo-mark"><svg width="38" height="18" viewBox="0 0 2574.62 1200" aria-hidden="true"><use href="#i-logo"/></svg></span>
+          <span>CODANTRIX <span class="sep">·</span> LABS</span>
+        </a>
+        <p>The independent AI lab of Hassan Ali Mehdi, an AI engineer in Lahore, Pakistan. Since 2023. Projects built and published in the open.</p>
+      </div>
+      <div class="col">
+        <h5>Lab</h5>
+        <a href="/work/">Work</a>
+        <a href="/#research">Research</a>
+        <a href="/founder/">Founder</a>
+        <a href="/brand/">Brand</a>
+      </div>
+      <div class="col">
+        <h5>Field notes</h5>
+        <a href="/writing/">Writing</a>
+        <a href="/field-notes/">Get field notes</a>
+        <a href="/writing/rss.xml">RSS</a>
+      </div>
+      <div class="col">
+        <h5>Elsewhere</h5>
+        <a href="https://hassanalimehdi.com/about/">hassanalimehdi.com</a>
+        <a href="https://www.linkedin.com/in/hassan-ali-mehdi">LinkedIn</a>
+        <a href="https://github.com/Hassan-Ali-Mehdi-3024">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=Ht7rA5kAAAAJ">Google Scholar</a>
+      </div>
     </div>
-    <div class="col">
-      <h5>Studio</h5>
-      <a href="/studio/">About</a>
-      <a href="/#services">Services</a>
-      <a href="/#how">Process</a>
-      <a href="/work/">Work</a>
+    <div class="footer-bottom">
+      <span>© 2026 Codantrix Labs · SECP-registered in Pakistan · <a href="mailto:contact@codantrix.com">contact@codantrix.com</a></span>
+      <span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
     </div>
-    <div class="col">
-      <h5>Founder</h5>
-      <a href="/founder/">Bio</a>
-      <a href="https://www.linkedin.com/in/hassan-ali-mehdi/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/hassan-ali-mehdi-3024" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://hassanalimehdi.dev" target="_blank" rel="noopener">Personal site</a>
-    </div>
-    <div class="col">
-      <h5>Contact</h5>
-      <a href="mailto:contact@codantrix.com">contact@codantrix.com</a>
-      <a href="/book/">Book a call</a>
-      <a href="/studio/">Lahore, Pakistan</a>
-    </div>
+    <div class="colophon">Set in Outfit &amp; Poppins. Hand-built. Hosted on Cloudflare.</div>
   </div>
-  <div class="footer-bottom">
-    <span>© 2026 Codantrix Labs · SECP-registered in Pakistan</span>
-    <span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
+</footer>`;
+}
+
+/**
+ * Field notes signup. The <form> is the SHIFT-SPEC markup verbatim (plain
+ * POST, no JS); SOURCE is the page slug: 'writing' on the index, 'post' on
+ * posts. The RSS line sits outside the form.
+ */
+function subscribeBlock(source: "writing" | "post"): string {
+  return `<section class="subscribe-section"><div class="wrap${source === "post" ? " wrap--prose" : ""}"><div class="subscribe-card">
+<form class="subscribe" action="/api/subscribe" method="post">
+  <input type="hidden" name="source" value="${source}" />
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <label class="sub-label" for="sub-email-${source}">Field notes. One email a month from the lab. No pitch.</label>
+  <div class="sub-row">
+    <input id="sub-email-${source}" class="sub-input" type="email" name="email" required placeholder="you@company.com" autocomplete="email" />
+    <button type="submit" class="btn primary">Get field notes</button>
   </div>
-  <div class="colophon">Set in Outfit &amp; Poppins. Hand-built. Hosted on Cloudflare.</div>
-</div></footer>`;
+</form>
+<p class="sub-alt">Prefer a feed? <a href="/writing/rss.xml">Subscribe via RSS</a>.</p>
+</div></div></section>`;
 }
 
 function tail(extraScripts = ""): string {
@@ -167,7 +250,7 @@ export function renderWritingIndex(opts: {
   const meta: PageMeta = {
     title: "Writing — Codantrix Labs",
     description:
-      "Lessons from shipping production agentic systems. Field notes on AI architecture, evaluation, cost, and shipping.",
+      "Notes from Codantrix Labs, the independent AI lab of Hassan Ali Mehdi: what he builds, how it was measured, and what broke.",
     canonical: "https://labs.codantrix.com/writing/",
   };
 
@@ -212,13 +295,15 @@ ${nav()}
     <span class="name">Writing</span>
   </div>
   <h1 class="hero-title">Writing<span class="muted">.</span></h1>
-  <p class="hero-lede">Field notes from shipping production agentic systems. Architecture, evaluation, cost, and the parts that don't fit a tweet.</p>
+  <p class="hero-lede">Notes from the lab: what I build, how it was measured, and the parts that don't fit a tweet. <a class="rss-link" href="/writing/rss.xml">RSS feed</a></p>
   ${tagChips}
 </div></section>
 
 <section class="writing-grid"><div class="wrap">
   ${grid}
 </div></section>
+
+${subscribeBlock("writing")}
 
 ${footer()}
 ${tail()}`;
@@ -301,7 +386,7 @@ export function renderPostPage(opts: {
   // Schema.org Article markup for SEO + LLM-extractor consumption.
   const coverImageUrl = post.cover_image_key && r2PublicUrl
     ? `${r2PublicUrl.replace(/\/$/, "")}/${post.cover_image_key}`
-    : "https://labs.codantrix.com/og.png";
+    : DEFAULT_OG_IMAGE;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -321,7 +406,7 @@ export function renderPostPage(opts: {
       url: "https://labs.codantrix.com",
       logo: {
         "@type": "ImageObject",
-        url: "https://labs.codantrix.com/og.png",
+        url: "https://labs.codantrix.com/assets/brand/apple-touch-icon.png",
       },
     },
     mainEntityOfPage: {
@@ -369,6 +454,8 @@ ${cover}
 ${bodyHtml}
   </div>
 </div></section>
+
+${subscribeBlock("post")}
 
 ${siblingsBlock}
 
@@ -430,7 +517,7 @@ function commentsScript(postSlug: string): string {
   return `<script>
 (function(){
   'use strict';
-  var API_BASE = 'https://codantrix-labs.hassanalimehdi30.workers.dev';
+  var API_BASE = ''; // same-origin: labs.codantrix.com serves /api/*
   var form = document.getElementById('comment-form');
   if (!form) return;
   var flashEl = document.getElementById('comment-flash');

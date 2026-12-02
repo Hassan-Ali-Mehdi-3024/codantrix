@@ -120,6 +120,7 @@ function shell(opts: {
   <nav>
     <a class="${opts.title.toLowerCase().includes("post") || opts.title.toLowerCase().includes("edit") || opts.title.toLowerCase().includes("new") ? "active" : ""}" href="/admin/writing/">Posts</a>
     <a class="${opts.title.toLowerCase().includes("comment") ? "active" : ""}" href="/admin/writing/comments/">Comments${pending > 0 ? `<span class="badge">${pending}</span>` : ""}</a>
+    <a href="/admin/leads/">Leads</a>
   </nav>
   <span class="spacer"></span>
   <span class="me">${escapeHtml(opts.email)}</span>

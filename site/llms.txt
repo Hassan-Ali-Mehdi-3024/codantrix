@@ -1,84 +1,48 @@
 # Codantrix Labs
 
-A multi-agent engineering studio building production agentic systems. Founded 2023 in Lahore, Pakistan. Working with teams across US and EU time zones.
+> The independent AI lab of Hassan Ali Mehdi, an AI engineer in Lahore, Pakistan. He builds and publishes his own AI projects here. Started in 2023 as Technologistics.pk; registered as Codantrix Labs with the SECP in 2025. Not taking client work.
 
-URL: https://labs.codantrix.com
+URL: https://labs.codantrix.com (codantrix.com redirects here)
 Contact: contact@codantrix.com
-Founder: Hassan Ali Mehdi (engineering lead)
+Founder: Hassan Ali Mehdi. AI Systems Engineer at Product Faculty (full-time since March 2026) and founder of Codantrix Labs. Coding since 2019. Co-author of five journal papers (2026). Personal site: https://hassanalimehdi.com/about/
+Location: Lahore, Pakistan (UTC+5)
 
-## What we build
+## Built and public
 
-- Multi-agent orchestration with hierarchical retrieval
-- Agentic copilots with domain-specific RAG
-- Production observability + agent eval suites
-- Client-facing dashboards over agent systems
-- Document AI pipelines (English and Arabic)
+- Pakistani Banknote Reader: a talking banknote reader for blind people. Point a phone at a note and it speaks the value in Urdu or English, offline, in any phone browser. 92.1% accurate on 63 photos from other photographers (none used in training); it speaks only when three frames agree. Live app: https://boltanote.vercel.app · Code: https://github.com/Hassan-Ali-Mehdi-3024/boltanote · Film: https://youtu.be/P0O-qhMldGI
 
-## What we do not build
+## Earlier builds
 
-- Generic chatbots
-- No-code workflow automations
-- SOC 2 / HIPAA compliance deployments (not our lane yet)
-- Pure CRUD apps without an agentic component
+- Construction project platform (his own client build): project tracking, client progress dashboards, inventory, and investor portals with live returns. One database, three tailored views.
+- Document-to-tutor app (Turbo-Learn, a semester project with two classmates): upload a document and get quizzes, flashcards and a chat tutor grounded in it. The repo is private.
+- Team work at CodAgentic (2025): as part of CodAgentic's team he worked on a real-estate deal copilot, a field-service operations system and a UK data-extraction pipeline. Those products belong to CodAgentic.
 
-## Service tiers
+In the works: GraspEdge, an agentic visual teaching platform.
 
-- Tier A: Production agentic systems. $15K — 30K. 6 — 10 weeks. Three SKUs (Workflow / Platform / Custom Enterprise).
-- Tier B: Agentic MVPs. $8K — 15K. 4 — 6 weeks. Three SKUs (AI Feature Add-on / Agentic MVP / Custom).
+## Research
 
-Detailed SKU pages live at /services/tier-a and /services/tier-b (shipping at v3, after first Tier A engagement).
+Co-author of five journal papers in 2026:
 
-## Engagement model
+1. An Enhanced Technique for Retail Sales Forecasting based on Machine Learning and Hybrid Models. The Asian Bulletin of Big Data Management 6(1), Mar 2026. https://abbdm.com/index.php/Journal/article/view/528
+2. An Enhanced 6G-Enabled IoT Network Security Framework Using Edge AI and Machine Learning: A CNN-LSTM Approach for Real-Time Intrusion Detection. The Asian Bulletin of Big Data Management 6(1), Mar 2026. https://abbdm.com/index.php/Journal/article/view/529
+3. An Enhanced 6G-Enabled IoT Network Security Framework Using Edge AI and Machine Learning. Annual Methodological Archive Research Review 4(1), Jan 2026. https://doi.org/10.5281/zenodo.22542631
+4. Designing Trustworthy Explainable Machine Learning Framework for Cyber Security Threat Analytics for Real-Time Threat Detection in Edge Computing. Annual Methodological Archive Research Review 4(2), Feb 2026. https://doi.org/10.5281/zenodo.23943313
+5. An Efficient Machine Learning and Deep Learning-Enabled Anomaly Detection and Recovery in Academic & Industrial Applications Based on IoT and IIoTs. Annual Methodological Archive Research Review 4(3), Mar 2026. https://doi.org/10.5281/zenodo.23761566
 
-Fixed scope, fixed price. No hourly billing. SOW signed before any work begins. 50/50 payment terms. IP transfers on final payment. Owned codebase. Every change ends in a deploy — see /writing/we-end-in-a-deploy.
-
-## Stack
-
-Next.js · Python · OpenAI · Claude · LangGraph · pgvector · Milvus · AWS · Cloudflare Workers · D1
-
-## Verticals shipped
-
-Real estate ops · Field ops dispatch · Construction estimation · EdTech learning · Document AI (Arabic + English)
+Google Scholar: https://scholar.google.com/citations?user=Ht7rA5kAAAAJ · ORCID: https://orcid.org/0009-0004-2319-1994
 
 ## Pages
 
-- / — Home: studio overview, services teaser, work grid, process strip
-- /studio — Studio operating principles, anti-services, current focus
-- /work — Work index with five anonymized case studies
-  - /work/tenant-ops-copilot — Multi-agent system for US property management
-  - /work/dispatch-agent — Autonomous dispatch for North American service network
-  - /work/estimation-copilot — Quote-generation system for regional contractor
-  - /work/study-agent — AI exam-prep with PDF chat + MCQ generation
-  - /work/bilingual-doc-pipeline — Arabic RAG over 100 regulatory PDFs
-- /founder — Hassan Ali Mehdi bio and timeline (only page where "I" voice is used)
-- /writing — Field notes from shipping production agentic systems
-- /book — Scope assistant (chat) + booking link to a 30-min scope call
-- /privacy — Privacy notice
-- /terms — Terms of service
+- [Home](https://labs.codantrix.com/): what the lab is, the Banknote Reader, the papers.
+- [Work](https://labs.codantrix.com/work/): what Hassan has built, and what his part was.
+- [Founder](https://labs.codantrix.com/founder/): Hassan Ali Mehdi in his own words, and how to reach him.
+- [Writing](https://labs.codantrix.com/writing/): notes from the lab. RSS: /writing/rss.xml
+- [Field notes](https://labs.codantrix.com/field-notes/): one email a month from the lab, no pitch.
+- [Brand](https://labs.codantrix.com/brand/): the mark, colours, type and copy to paste.
+- [Privacy](https://labs.codantrix.com/privacy/) · [Terms](https://labs.codantrix.com/terms/)
 
-## Writing
+## Elsewhere
 
-Field notes on shipping production agentic systems. Architecture, evaluation, cost, and the parts that do not fit a tweet.
-
-- /writing/we-end-in-a-deploy — A working condition we wrote down: every change ends in production behind a real URL, or it does not end at all.
-- /writing/the-6k-tpm-rule-of-free-llm-stacks — There is exactly one number that controls what is possible inside a free LLM stack: 6,000 tokens per minute.
-- /writing/build-vs-buy-agent-platforms-in-2026 — When to build your own agent platform from primitives versus integrating LangGraph, Agno, or AWS Bedrock Agents.
-
-RSS: /writing/rss.xml
-
-## Process
-
-Four steps, shown on home and (deeper) at /process (v3):
-
-1. Scoping call — 30 min, free
-2. Written SOW + 50% upfront
-3. Weekly shipped demos — Friday Loom + production code behind feature flags
-4. Production handoff on final 50%
-
-## Booking
-
-Book a 30-min scope call: https://labs.codantrix.com/book
-
-## Voice
-
-Corporate "we" everywhere except the /founder bio paragraphs, where Hassan speaks in "I". The studio is small on purpose — every engagement involves contractors, but engineering lead is always Hassan.
+- https://hassanalimehdi.com/about/
+- https://www.linkedin.com/in/hassan-ali-mehdi
+- https://github.com/Hassan-Ali-Mehdi-3024

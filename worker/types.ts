@@ -21,7 +21,10 @@ export interface Env {
   CALENDLY_TOKEN?: string;  // secret — Calendly Personal Access Token (optional)
 
   // ---- /writing system (Phase W1+) ----
-  RESEND_API_KEY: string;                       // secret — Resend API key
+  // Optional: every email path checks it and degrades honestly without it
+  // (magic-link + comment verify return 503; leads are saved without mail;
+  // field notes signups are stored as pending → /field-notes/thanks/).
+  RESEND_API_KEY?: string;                      // secret — Resend API key
   R2_PUBLIC_URL?: string;                       // var — pub-<hash>.r2.dev or media.codantrix.com (W2)
   codantrix_writing_images?: R2Bucket;          // R2 binding (used in W2 for cover image upload)
 }

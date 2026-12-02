@@ -4,7 +4,8 @@
  *   GET /writing/                   → paginated index of published posts
  *   GET /writing/<slug>/            → single post + comments
  *   GET /writing/tag/<tag>/         → posts filtered by tag
- *   GET /sitemap.xml                → dynamic sitemap including writing posts
+ *   GET /writing/rss.xml            → RSS feed (excerpts)
+ *   GET /sitemap.xml                → dynamic sitemap: static pages + writing posts
  *
  * All read responses set short edge-cache TTL via Cache-Control + the CF
  * Cache API (request-keyed). Cache purge on post save is handled by the
@@ -174,7 +175,7 @@ ${cats}
   <title>Codantrix Labs — Writing</title>
   <link>https://labs.codantrix.com/writing/</link>
   <atom:link href="https://labs.codantrix.com/writing/rss.xml" rel="self" type="application/rss+xml" />
-  <description>Field notes from shipping production agentic systems. Architecture, evaluation, cost, and the parts that do not fit a tweet.</description>
+  <description>Notes from Codantrix Labs, the independent AI lab of Hassan Ali Mehdi: what he builds, how it was measured, and what broke.</description>
   <language>en</language>
   <lastBuildDate>${now}</lastBuildDate>
   <generator>Codantrix Labs Worker</generator>
@@ -202,21 +203,21 @@ export async function handleSitemap(
   const cached = await readCache(request);
   if (cached) return cached;
 
-  // Static URLs (matches what was previously hand-maintained in site/sitemap.xml)
+  // Static URLs. This handler shadows site/sitemap.xml (/sitemap.xml is in
+  // run_worker_first). Field-notes result pages (check-email, thanks,
+  // confirmed, unsubscribed, error) are deliberately left out.
+  // lastmod 2026-12-02: proof-only lab. /book/, /studio/, /open-book/, /method/
+  // and the five /work/<case>/ pages were retired (301s in site/_redirects).
+  const SHIFT = "2026-12-02";
   const staticUrls: { loc: string; lastmod: string; priority: string }[] = [
-    { loc: "https://labs.codantrix.com/", lastmod: "2026-04-27", priority: "1.0" },
-    { loc: "https://labs.codantrix.com/studio/", lastmod: "2026-04-27", priority: "0.9" },
-    { loc: "https://labs.codantrix.com/work/", lastmod: "2026-04-27", priority: "0.9" },
-    { loc: "https://labs.codantrix.com/founder/", lastmod: "2026-04-27", priority: "0.9" },
-    { loc: "https://labs.codantrix.com/book/", lastmod: "2026-04-27", priority: "0.9" },
-    { loc: "https://labs.codantrix.com/writing/", lastmod: today(), priority: "0.9" },
-    { loc: "https://labs.codantrix.com/work/tenant-ops-copilot/", lastmod: "2026-04-27", priority: "0.7" },
-    { loc: "https://labs.codantrix.com/work/dispatch-agent/", lastmod: "2026-04-27", priority: "0.7" },
-    { loc: "https://labs.codantrix.com/work/estimation-copilot/", lastmod: "2026-04-27", priority: "0.7" },
-    { loc: "https://labs.codantrix.com/work/study-agent/", lastmod: "2026-04-27", priority: "0.7" },
-    { loc: "https://labs.codantrix.com/work/bilingual-doc-pipeline/", lastmod: "2026-04-27", priority: "0.7" },
-    { loc: "https://labs.codantrix.com/privacy/", lastmod: "2026-04-27", priority: "0.3" },
-    { loc: "https://labs.codantrix.com/terms/", lastmod: "2026-04-27", priority: "0.3" },
+    { loc: "https://labs.codantrix.com/", lastmod: SHIFT, priority: "1.0" },
+    { loc: "https://labs.codantrix.com/work/", lastmod: SHIFT, priority: "0.9" },
+    { loc: "https://labs.codantrix.com/founder/", lastmod: SHIFT, priority: "0.9" },
+    { loc: "https://labs.codantrix.com/writing/", lastmod: today(), priority: "0.8" },
+    { loc: "https://labs.codantrix.com/field-notes/", lastmod: SHIFT, priority: "0.6" },
+    { loc: "https://labs.codantrix.com/brand/", lastmod: SHIFT, priority: "0.4" },
+    { loc: "https://labs.codantrix.com/privacy/", lastmod: SHIFT, priority: "0.3" },
+    { loc: "https://labs.codantrix.com/terms/", lastmod: SHIFT, priority: "0.3" },
   ];
 
   const slugs = await listPublishedSlugs(env.DB).catch(() => []);

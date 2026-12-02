@@ -18,7 +18,7 @@ Here is how we decide on every engagement.
 
 “Building your own agent platform” sounds intimidating until you draw the diagram.
 
-For a typical Tier B engagement, the orchestrator we ship is around **200 to 300 lines of code**. It does four things:
+For a typical First Agent engagement, the orchestrator we ship is around **200 to 300 lines of code**. It does four things:
 
 1. Take a user message + conversation history.
 2. Send it to an LLM with a tool list.
@@ -70,7 +70,7 @@ Here is the rubric we use on engagements. It correctly routes about 90% of decis
 
 ### 1. Number of agents in the system
 
-- **1 to 5 agents.** Build. The graph DSL is overhead; a `for` loop with a router function is fine. Every framework adds 10x more abstraction than you actually need.
+- **1 to 5 agents.** Build. The graph DSL is overhead; a `for` loop with a router function is fine. Every framework adds far more abstraction than you actually need.
 - **6 to 15 agents.** Borderline. Build if your team has strong TypeScript or Python fluency; buy if the team is mostly LLM-side rather than software-side.
 - **16+ agents.** Buy, almost always. The graph really does help at this size, and you do not want to maintain your own visualization tools, replay infrastructure, or graph traversal optimizer.
 

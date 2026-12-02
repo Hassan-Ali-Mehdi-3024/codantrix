@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Sign in · Codantrix Labs admin</title>
 <meta name="robots" content="noindex,nofollow" />
-<link rel="preconnect" href="https://codantrix-labs.hassanalimehdi30.workers.dev" />
-<link rel="icon" href="/assets/img/favicon.ico" />
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
 <style>
   :root {
     --paper: #f5f4ee;
@@ -153,7 +153,9 @@
 <script>
 (function () {
   'use strict';
-  var API_BASE = 'https://codantrix-labs.hassanalimehdi30.workers.dev';
+  // Same-origin: labs.codantrix.com serves /api/* from the same Worker, so the
+  // magic link, the session cookie and /admin/* all live on one host.
+  var API_BASE = '';
 
   var form = document.getElementById('login-form');
   var emailEl = document.getElementById('email');

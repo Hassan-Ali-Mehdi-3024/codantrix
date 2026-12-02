@@ -1,8 +1,9 @@
 /**
  * D1 helpers for the chat assistant + lead capture + rate limiting.
  *
- * Schema lives in schema/0001_init.sql (conversations, messages, leads)
- * and schema/0002_rate_limit.sql (rate_limit). Apply with:
+ * Schema lives in schema/0001_init.sql (conversations, messages, leads),
+ * schema/0002_rate_limit.sql (rate_limit) and schema/0006_leads_crm.sql
+ * (CRM columns on leads). Apply with:
  *   wrangler d1 execute codantrix-labs-db --remote --file=./schema/...
  */
 
@@ -109,16 +110,29 @@ export interface LeadInit {
   email: string;
   name: string | null;
   context: string | null;
+  /** 'chat' for the capture_lead tool; the form's `source` for /api/lead. */
+  source?: string | null;
+  /** "How did you hear about us", when the form asks. */
+  heardFrom?: string | null;
+}
+
+export interface InsertLeadResult {
+  inserted: boolean;
+  /** Row id when inserted. */
+  id?: number;
+  /** Server timestamp used for created_at (unix ms). */
+  createdAt?: number;
 }
 
 /**
  * Insert a lead. Dedupes by (email, 24h window) — if the same email was
  * captured in the last day, the new row is skipped (returns false).
+ * CRM columns (schema/0006_leads_crm.sql): status defaults to 'new'.
  */
 export async function insertLead(
   db: D1Database,
   init: LeadInit
-): Promise<{ inserted: boolean }> {
+): Promise<InsertLeadResult> {
   const now = Date.now();
   const dayAgo = now - 24 * 60 * 60 * 1000;
   const existing = await db
@@ -129,20 +143,23 @@ export async function insertLead(
     .first();
   if (existing) return { inserted: false };
 
-  await db
+  const row = await db
     .prepare(
-      `INSERT INTO leads (conversation_id, email, name, context, created_at)
-       VALUES (?, ?, ?, ?, ?)`
+      `INSERT INTO leads (conversation_id, email, name, context, created_at, status, source, heard_from)
+       VALUES (?, ?, ?, ?, ?, 'new', ?, ?)
+       RETURNING id`
     )
     .bind(
       init.conversationId,
       init.email.toLowerCase(),
       init.name,
       init.context,
-      now
+      now,
+      init.source ?? null,
+      init.heardFrom ?? null
     )
-    .run();
-  return { inserted: true };
+    .first<{ id: number }>();
+  return { inserted: true, id: row?.id, createdAt: now };
 }
 
 // ============ RATE LIMIT ============

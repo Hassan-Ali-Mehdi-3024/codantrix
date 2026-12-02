@@ -3,15 +3,27 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Codantrix Labs — Production agentic systems</title>
-<meta name="description" content="Codantrix Labs builds multi-agent production systems for SaaS, ops, and platform teams. Fixed scope, fixed price, six weeks to ship." />
-<meta property="og:title" content="Codantrix Labs — Production agentic systems" />
-<meta property="og:description" content="A multi-agent engineering studio for SaaS, ops, and platform teams. We end in a deploy, not a slide deck." />
-<meta property="og:url" content="https://labs.codantrix.com" />
-<meta name="twitter:card" content="summary_large_image" />
+<title>Codantrix Labs — Hassan Ali Mehdi's independent AI lab</title>
+<meta name="description" content="Codantrix Labs is the independent AI lab of Hassan Ali Mehdi, an AI engineer in Lahore, Pakistan. He builds and publishes his own AI projects here, starting with the Pakistani Banknote Reader. Since 2023." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Codantrix Labs" />
+<meta property="og:title" content="Codantrix Labs — Hassan Ali Mehdi's independent AI lab" />
+<meta property="og:description" content="Codantrix Labs is the independent AI lab of Hassan Ali Mehdi, an AI engineer in Lahore, Pakistan. He builds and publishes his own AI projects here, starting with the Pakistani Banknote Reader. Since 2023." />
+<meta property="og:url" content="https://labs.codantrix.com/" />
+<meta name="twitter:title" content="Codantrix Labs — Hassan Ali Mehdi's independent AI lab" />
+<meta name="twitter:description" content="Codantrix Labs is the independent AI lab of Hassan Ali Mehdi, an AI engineer in Lahore, Pakistan. He builds and publishes his own AI projects here, starting with the Pakistani Banknote Reader. Since 2023." />
 <link rel="alternate" type="text/plain" href="/llms.txt" />
-<link rel="canonical" href="https://labs.codantrix.com" />
-<link rel="icon" href="/assets/img/favicon.ico" />
+<link rel="canonical" href="https://labs.codantrix.com/" />
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#0b0a08" />
+<meta property="og:image" content="https://labs.codantrix.com/assets/brand/og/home.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://labs.codantrix.com/assets/brand/og/home.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -25,7 +37,7 @@
     --bg-elev: #131210;
     --ink: #ede5d6;
     --ink-soft: #a39d8e;
-    --ink-faint: #5e584d;
+    --ink-faint: #958d80;
     --line: rgba(237, 229, 214, 0.07);
     --line-strong: rgba(237, 229, 214, 0.13);
     --accent: #ff6b35;
@@ -131,10 +143,10 @@
   @media (max-width: 760px) { .nav-links { display: none; } }
 
   /* ============ HERO ============ */
-  .hero { padding: clamp(72px, 11vw, 150px) 0 clamp(56px, 9vw, 110px); position: relative; }
+  .hero { padding: clamp(48px, 6vw, 84px) 0 clamp(56px, 6vw, 84px); position: relative; }
   .hero::before {
     content: ''; position: absolute; top: -260px; left: 50%; transform: translateX(-50%);
-    width: 1300px; height: 700px;
+    width: min(1300px, 100%); height: 700px;
     background: radial-gradient(ellipse at center, var(--accent-glow) 0%, transparent 60%);
     pointer-events: none; z-index: 0; filter: blur(80px); opacity: 0.55;
   }
@@ -142,26 +154,28 @@
   @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } }
 
   .hero-pill {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 6px 16px 6px 6px;
-    background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%);
-    border-radius: 999px; margin-bottom: 36px;
-    font-family: var(--body); font-weight: 500; font-size: 12px;
-    box-shadow: var(--depth-md);
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px 12px;
+    color: var(--ink-soft); margin-bottom: 24px;
+    font: 500 13px/1.5 var(--body);
   }
   .hero-pill .badge {
-    background: var(--accent); color: var(--bg);
-    padding: 4px 11px; border-radius: 999px;
-    font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 7px;
+    font: 600 11px/1 var(--body); letter-spacing: 0.04em; color: var(--accent);
+    padding: 6px 11px; border-radius: 999px;
+    background: rgba(255, 107, 53, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 107, 53, 0.22);
+  }
+  .hero-pill .badge::before {
+    content: ''; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 8px var(--accent-glow);
   }
   .hero h1 {
     font-family: var(--display); font-weight: 600;
-    font-size: clamp(44px, 6.5vw, 84px);
+    font-size: clamp(42px, 4.6vw, 64px);
     line-height: 1.02; letter-spacing: -0.03em;
     margin-bottom: 30px;
   }
   .hero h1 .highlight { color: var(--accent); font-weight: 700; }
-  .hero h1 .strike { color: var(--ink-faint); text-decoration: line-through; text-decoration-thickness: 2px; font-weight: 500; }
   .hero p.lede { font-size: 18px; color: var(--ink-soft); line-height: 1.65; margin-bottom: 40px; max-width: 540px; }
   .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 
@@ -184,25 +198,6 @@
   .btn.ghost:hover { color: var(--accent); transform: translateY(-1px); box-shadow: var(--depth-hover); }
   .btn .arrow { transition: transform 220ms ease; }
   .btn:hover .arrow { transform: translateX(4px); }
-
-  .hero-diagram {
-    position: relative; aspect-ratio: 1 / 0.85; width: 100%;
-    padding: 28px;
-    background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%);
-    border-radius: var(--r-xl);
-    box-shadow: var(--depth-lg);
-  }
-  .hero-diagram svg { width: 100%; height: 100%; display: block; }
-  .corner-label {
-    position: absolute;
-    font-family: var(--body); font-weight: 500;
-    font-size: 10px; letter-spacing: 0.06em;
-    color: var(--ink-faint);
-  }
-  .cl-tl { top: 14px; left: 18px; }
-  .cl-tr { top: 14px; right: 18px; }
-  .cl-bl { bottom: 14px; left: 18px; }
-  .cl-br { bottom: 14px; right: 18px; color: var(--accent); font-weight: 600; }
 
   /* ============ STACK ============ */
   .stack-strip { padding: 26px 0; background: var(--bg-elev); }
@@ -528,12 +523,9 @@
   .status.no .i    { background: rgba(94, 88, 77, 0.18);   color: var(--ink-faint); }
   .status.maybe .i { background: rgba(163, 157, 142, 0.12); color: var(--ink-soft); }
 
-  /* Mobile: collapse to label + Codantrix only */
+  /* Mobile: keep every comparison column in a scrollable region. */
   @media (max-width: 720px) {
-    .compare { table-layout: auto; }
-    .compare .col-label, .compare .col-alt, .compare .col-us { width: auto; }
-    .compare thead .th-alt,
-    .compare tbody td:not(.us-cell) { display: none; }
+    .compare { min-width: 760px; table-layout: fixed; }
     .compare th, .compare td { padding: 14px 16px; }
   }
 
@@ -619,7 +611,7 @@
   }
   .final::before {
     content: ''; position: absolute; bottom: -360px; left: 50%; transform: translateX(-50%);
-    width: 1100px; height: 700px;
+    width: min(1100px, 100%); height: 700px;
     background: radial-gradient(ellipse at center, var(--accent-glow) 0%, transparent 60%);
     filter: blur(100px); pointer-events: none; opacity: 0.5;
   }
@@ -662,44 +654,196 @@
     outline-offset: 3px;
     border-radius: 4px;
   }
+
+  /* Readable secondary text, visible navigation and keyboard access. */
+  :where(a, button, summary, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 5px;
+  }
+  :where(section[id], [id="choose-time"]) { scroll-margin-top: 110px; }
+  .metric-note {
+    display: block; font: 400 12px/1.5 var(--body);
+    color: var(--ink-soft); letter-spacing: 0; text-transform: none;
+  }
+  .metric-note { margin: -10px 0 20px; }
+  .sysbar .seg span { font-size: 12px; }
+  @media (max-width: 760px) {
+    nav.top .row { flex-wrap: wrap; gap: 8px 12px; padding: 12px 0 6px; }
+    nav.top .wordmark { font-size: 11px; letter-spacing: 0.08em; gap: 8px; }
+    nav.top .logo-mark svg { width: 30px; height: 15px; }
+    nav.top .nav-cta { padding: 11px 13px; font-size: 12px; min-height: 44px; }
+    nav.top .nav-links {
+      display: flex; order: 3; flex: 1 0 100%; justify-content: space-between; gap: 4px;
+    }
+    nav.top .nav-links a {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 4px 9px; font-size: 13px;
+    }
+    .sysbar .row { flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+    .sysbar .seg span { font-size: 11px; }
+    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 22px; }
+    .footer-grid .col { min-width: 0; }
+    .footer-grid .col.about, .footer-grid .col:last-child { grid-column: 1 / -1; }
+    .footer-grid .col a:not(.wordmark) { overflow-wrap: anywhere; }
+    :where(section[id], [id="choose-time"]) { scroll-margin-top: 135px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  /* A readable example workflow (hero diagram) in the existing warm-dark palette. */
+  .hero-details { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 24px; font-size: 12px; color: var(--ink-soft); }
+  .hero-details strong { display: block; color: var(--ink); font-weight: 500; margin-bottom: 2px; }
+  .workflow-example { margin: 0; border-radius: var(--r-xl); padding: 28px; background: linear-gradient(150deg, #211b14, var(--surface-1) 65%); box-shadow: var(--depth-lg); }
+  .workflow-label { font-size: 12px; color: var(--accent); font-weight: 500; }
+  .workflow-example h2 { font: 500 24px/1.25 var(--display); letter-spacing: -0.02em; margin-top: 8px; }
+  .workflow-input { display: flex; align-items: center; gap: 14px; padding: 18px; background: var(--bg); border-radius: 12px; margin: 22px 0; }
+  .workflow-input svg { color: var(--ink-soft); flex-shrink: 0; }
+  .workflow-input span { display: block; font-size: 11px; color: var(--ink-soft); margin-bottom: 4px; }
+  .workflow-input p { font-size: 14px; color: var(--ink); }
+  .workflow-steps { list-style: none; display: grid; gap: 22px; }
+  .workflow-steps li { display: grid; grid-template-columns: 32px 1fr; gap: 14px; align-items: start; position: relative; }
+  .workflow-number { width: 32px; height: 32px; display: grid; place-items: center; font: 500 12px/1 var(--display); color: var(--accent); background: var(--accent-tint); border-radius: 50%; }
+  .workflow-steps li:not(:last-child)::after { content: ''; position: absolute; top: 38px; left: 15px; bottom: -16px; width: 1px; background: var(--line-strong); }
+  .workflow-steps h3 { font: 500 17px/1.3 var(--display); margin: 1px 0 4px; }
+  .workflow-steps p { color: var(--ink-soft); font-size: 12px; line-height: 1.6; }
+  .workflow-review { display: flex; align-items: center; gap: 14px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line-strong); }
+  .workflow-review svg { color: var(--accent); flex-shrink: 0; }
+  .workflow-review strong, .workflow-review span { display: block; font-size: 12px; }
+  .workflow-review strong { font-weight: 500; color: var(--ink); }
+  .workflow-review span { color: var(--ink-soft); margin-top: 2px; }
+  .sec-title .muted { color: var(--ink-soft); }
+  .case-link { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; font-size: 13px; color: var(--ink); font-weight: 500; }
+  .case-link > span { color: var(--accent); font-size: 20px; }
+  .work-card:focus-visible { transform: translateY(-3px); }
+  .compare-wrap { overflow-x: auto; scrollbar-color: var(--ink-soft) var(--bg); }
+  .compare-hint { display: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  @media (max-width: 920px) {
+    .hero-grid { gap: 36px; }
+    .hero h1 { max-width: 15ch; }
+  }
+  @media (max-width: 760px) {
+    .hero { padding-top: 38px; }
+    .hero h1 { font-size: clamp(36px, 8.4vw, 54px); line-height: 1.08; margin-bottom: 22px; }
+    .hero p.lede { font-size: 16px; margin-bottom: 26px; }
+    .hero-pill { font-size: 12px; margin-bottom: 20px; }
+    .hero-ctas { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .hero-ctas .btn { justify-content: center; padding: 13px 19px; font-size: 13px; }
+    .hero-details { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .workflow-example { padding: 22px; }
+    .workflow-example h2 { font-size: 23px; }
+    .workflow-input { padding: 15px; }
+    .workflow-input p { font-size: 13px; }
+    .workflow-steps p { font-size: 13px; }
+    .work-card { padding: 24px; }
+    .work-card .meta { align-items: flex-start; }
+    .work-card .duration { white-space: nowrap; }
+    .compare-hint { display: block; font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
+    .compare-wrap { padding: 12px; }
+  }
+
+  /* ============ OPEN-BOOK ADDITIONS (2026-09-23) ============ */
+  /* Shared terms line under the two engagement cards. */
+  .svc-terms {
+    margin-top: 22px; color: var(--ink-soft); font-size: 13px; line-height: 1.75; max-width: 88ch;
+  }
+  .svc-terms strong { color: var(--ink); font-weight: 500; }
+
+  /* Deploy Ladder footer: First Flip note + link to /method/. */
+  .ladder-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+    margin-top: 28px; padding-top: 26px;
+    background: linear-gradient(90deg, transparent 0%, rgba(237,229,214,0.08) 10%, rgba(237,229,214,0.08) 90%, transparent 100%) top no-repeat;
+    background-size: 100% 1px;
+  }
+  .ladder-foot p { color: var(--ink-soft); font-size: 14px; line-height: 1.7; max-width: 62ch; }
+  .ladder-foot p strong { color: var(--accent); font-weight: 600; }
+
+  /* Work: proof-policy note and the "Also shipped" divider row. */
+  .work-sub {
+    grid-column: 1 / -1;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    margin-top: 22px; padding-bottom: 14px;
+    background: linear-gradient(90deg, transparent 0%, rgba(237,229,214,0.08) 10%, rgba(237,229,214,0.08) 90%, transparent 100%) bottom no-repeat;
+    background-size: 100% 1px;
+  }
+  .work-sub .name { font-family: var(--display); font-weight: 500; font-size: 19px; letter-spacing: -0.015em; color: var(--ink); }
+  .work-sub .meta-note { font-size: 12px; color: var(--ink-soft); }
+  .work-card .meta { flex-wrap: wrap; row-gap: 6px; }
+  .work-card .outcome .metric-label { color: var(--ink-soft); font-weight: 500; margin-right: 2px; }
+  .work-card.compact h4 { font-size: 19px; }
+  .proof-note a, .studio-prose .case-link-inline {
+    color: var(--accent); text-decoration: underline; text-decoration-color: rgba(255, 107, 53, 0.4); text-underline-offset: 3px;
+  }
+  .proof-note a:hover, .studio-prose .case-link-inline:hover { text-decoration-color: var(--accent); }
+
+  /* Field notes signup (spec form markup; no JS). */
+  .final .subscribe {
+    margin-top: 64px; padding-top: 34px; max-width: 600px;
+    background: linear-gradient(90deg, rgba(237,229,214,0.1) 0%, rgba(237,229,214,0.1) 70%, transparent 100%) top no-repeat;
+    background-size: 100% 1px;
+    position: relative;
+  }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .sub-label { display: block; font: 500 15px/1.6 var(--body); color: var(--ink); margin-bottom: 16px; max-width: 48ch; }
+  .sub-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .sub-input {
+    flex: 1 1 260px; min-width: 0;
+    font: 400 14px/1.4 var(--body); color: var(--ink);
+    padding: 14px 22px; border: 0; border-radius: 999px;
+    background: linear-gradient(180deg, var(--surface-1) 0%, var(--surface-2) 100%);
+    box-shadow: var(--depth-md);
+    transition: box-shadow 220ms ease;
+  }
+  .sub-input::placeholder { color: var(--ink-faint); }
+  .sub-input:focus { outline: none; box-shadow: var(--depth-md), 0 0 0 2px rgba(255, 107, 53, 0.55); }
+  button.btn { border: 0; }
+  .final .sub-note { font-size: 12px; line-height: 1.7; color: var(--ink-soft); margin: 14px 0 0; max-width: 60ch; }
+  .final .sub-note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .final .sub-note a:hover { color: var(--accent); }
+
+  @media (max-width: 760px) {
+    .sub-row { flex-direction: column; }
+    .sub-row .btn { justify-content: center; }
+    .ladder-foot .tier-cta { width: 100%; justify-content: center; }
+  }
+  /* Five nav links on narrow phones: tighten so the row never overflows. */
+  @media (max-width: 420px) {
+    nav.top .nav-links a { padding: 4px 3px; font-size: 12px; }
+  }
+
+  /* 2026-12-02 proof-only lab: inline links on work cards */
+  .work-card .case-links { margin: 18px 0 0; flex-grow: 0; font-size: 13px; color: var(--ink-soft); }
+  .work-card .case-links a { color: var(--ink); border-bottom: 1px solid var(--line-strong, rgba(237,229,214,0.25)); }
+  .work-card .case-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .work-card .stack { margin-top: auto; }
+  .faq-q a { color: inherit; }
+  .faq-q a:hover { color: var(--accent); }
+  .faq-a a { color: var(--ink); border-bottom: 1px solid var(--line-strong, rgba(237,229,214,0.25)); }
+  .faq-a a:hover { color: var(--accent); }
+  .faq-a a { white-space: nowrap; }
 </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://labs.codantrix.com/#org",
   "name": "Codantrix Labs",
   "alternateName": "Codantrix",
   "url": "https://labs.codantrix.com",
-  "logo": "https://labs.codantrix.com/assets/img/favicon.ico",
-  "description": "Production agentic systems studio. Founded 2023 in Lahore. Working with teams across US and EU time zones.",
+  "logo": "https://labs.codantrix.com/assets/brand/apple-touch-icon.png",
+  "description": "The independent AI lab of Hassan Ali Mehdi, an AI engineer in Lahore, Pakistan. Started in 2023 as Technologistics.pk; registered as Codantrix Labs with the SECP in 2025.",
   "foundingDate": "2023",
-  "foundingLocation": {
-    "@type": "Place",
-    "name": "Lahore, Pakistan"
-  },
+  "foundingLocation": { "@type": "Place", "name": "Lahore, Pakistan" },
   "founder": {
     "@type": "Person",
+    "@id": "https://hassanalimehdi.com/#person",
     "name": "Hassan Ali Mehdi",
-    "url": "https://labs.codantrix.com/founder/",
-    "jobTitle": "Engineering Lead"
+    "url": "https://hassanalimehdi.com/about/"
   },
-  "sameAs": [
-    "https://www.linkedin.com/in/hassan-ali-mehdi/",
-    "https://github.com/hassan-ali-mehdi-3024"
-  ],
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "email": "contact@codantrix.com",
-    "contactType": "sales",
-    "areaServed": ["US", "EU", "GLOBAL"]
-  },
-  "knowsAbout": [
-    "Agentic systems",
-    "Multi-agent orchestration",
-    "Retrieval-augmented generation",
-    "LLM evaluation",
-    "Production AI deployment"
-  ]
+  "email": "contact@codantrix.com",
+  "knowsAbout": ["AI agents", "Retrieval-augmented generation", "LLM evaluation", "Machine learning", "Computer vision"]
 }
 </script>
 </head>
@@ -726,8 +870,8 @@
     <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.5c3-.4 6.2-1.5 6.2-6.7A5.2 5.2 0 0 0 20 5a4.8 4.8 0 0 0-.1-3.5s-1.1-.4-3.7 1.4a12.7 12.7 0 0 0-6.4 0C7.1 1.1 6 1.5 6 1.5A4.8 4.8 0 0 0 5.9 5a5.2 5.2 0 0 0-1.4 3.7c0 5.2 3.2 6.3 6.2 6.7-.6.5-.9 1.4-.9 2.5V22"/></symbol>
     <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></symbol>
     <!-- Codantrix brand mark -->
-    <symbol id="i-logo" viewBox="0 0 2552.94 1200">
-      <path fill="currentColor" d="M284.95,86.06c211.74-136.1,510.58-107.03,696.75,60.72,37.29,34.43,75.02,68.41,109.45,105.78,28.88,30.4,63.22,55.98,85.93,91.83-47.39,50.34-94.07,103.19-151.39,142.44-68.67-61.88-127.87-134.04-200.92-191.18-83.7-64.38-196.01-94.34-299.91-71.71-153.89,23.16-283.1,154.87-307.24,307.87-4.38,65.01-7.69,132.43,13.59,195.02,38.99,120.54,144.23,219.17,268.7,245.54,113.47,28.79,239.2-8.05,323.7-88.17,59.2-56.96,116.69-115.8,175.44-173.2,14.31-13.59,27-28.79,37.56-45.51-107.12-7.78-214.07,4.83-321.01,4.65-21.91,11.71-33,38.27-56.33,49.09-46.41,22.18-109.09,14.66-143.79-25.13-44.53-47.39-46.05-132.61,3.04-177.32,33-30.67,83.61-44.89,125.99-25.66,35.14,10.82,59.11,40.33,77.88,70.46,131.09,2.24,262.18,2.41,393.26,2.32,35.77,4.74,55.44-30.4,79.23-50.61,111.59-105.96,213.89-221.13,323.7-328.97,65.1-66.8,145.4-118.12,232.76-150.4,160.51-53.29,345.51-46.14,493.86,39.08,133.95,71.27,232.22,200.03,280.86,342.38,34.43,112.04,34.96,233.65,6.35,347.03-18.96,66.53-50.43,129.21-88.61,186.71-92.28,125.81-232.76,218.81-388.44,241.61-148.97,28.61-306.08-10.91-431.8-93.53-65.99-42.74-118.66-101.94-174.55-156.57-26.11-27.45-55.71-51.86-79.05-82-7.24-17.88,9.12-31.48,19.67-43.37,39.43-39.88,77.88-80.92,122.68-114.9,31.48,33.44,62.5,67.42,95.95,98.99,59.64,57.23,115.8,122.77,193.95,155.41,64.2,30.76,136.63,35.95,206.65,28.97,134.58-21.01,258.06-114.99,305.72-243.93,25.66-61.97,26.02-130.64,20.57-196.54-10.55-93.62-65.63-176.33-134.4-238.21-73.68-59.55-168.55-92.1-263.25-89.51-74.04,6.71-148.26,27.45-208.61,72.16-57.05,43.55-106.05,96.48-157.02,146.74-33.08,34.25-69.03,65.72-99.34,102.56,123.4.8,246.89,2.59,370.28-.36,21.37-38.54,57.14-74.49,104.35-73.95,55.89-7.06,107.93,32.28,127.33,83.07,7.33,40.15,7.15,86.65-22.89,118.12-41.76,57.76-136.18,62.06-184.29,10.37-10.91-10.91-19.67-23.79-28.79-36.21-139.85-3.67-279.52,5.45-419.37,2.32-24.41-.18-52.94-3.13-69.03,19.4-80.39,86.47-166.86,166.86-248.32,252.43-71.09,69.03-137.62,144.86-222.12,198.24-65.19,37.56-136.1,67.87-211.12,77.79-53.65,4.2-107.57,3.93-161.22,1.25C240.78,1161.95,18.22,922.93,1.41,656.91c-1.52-50.52-2.95-101.4,2.24-151.83C26.53,332.05,135.71,174.94,284.95,86.06Z"/>
+    <symbol id="i-logo" viewBox="0 0 2574.62 1200">
+      <path fill="currentColor" d="M1168.01 319.48L1024.27 175.74A600 600 0 1 0 1024.27 1024.26L1711.57 336.96A372 372 0 1 1 1711.57 863.04L1567.83 719.3L1406.61 880.52L1550.35 1024.26A600 600 0 1 0 1550.35 175.74L863.05 863.04A372 372 0 1 1 863.05 336.96L1006.79 480.7ZM600 549.84V650.16H1974.62V549.84ZM472.32 600A127.68 127.68 0 1 0 727.68 600A127.68 127.68 0 1 0 472.32 600ZM1846.94 600A127.68 127.68 0 1 0 2102.3 600A127.68 127.68 0 1 0 1846.94 600Z"/>
     </symbol>
   </defs>
 </svg>
@@ -736,9 +880,9 @@
 <div class="sysbar">
   <div class="wrap">
     <div class="row">
-      <div class="seg"><div class="pulse green"></div><span>System online · Lahore</span></div>
-      <div class="seg optional"><span>5 production deploys · Booking window: Jun — Aug 2026</span></div>
-      <div class="seg accent"><div class="pulse"></div><span>2 slots left this quarter</span></div>
+      <div class="seg"><div class="pulse green"></div><span>Based in Lahore · UTC+5</span></div>
+      <div class="seg optional"><span>Independent AI lab · Since 2023</span></div>
+      <div class="seg accent"><div class="pulse"></div><span>Built and published in the open</span></div>
     </div>
   </div>
 </div>
@@ -747,17 +891,17 @@
 <nav class="top">
   <div class="wrap">
     <div class="row">
-      <a href="#" class="wordmark">
-        <span class="logo-mark"><svg width="38" height="18" viewBox="0 0 2552.94 1200" aria-hidden="true"><use href="#i-logo"/></svg></span>
+      <a href="/" class="wordmark">
+        <span class="logo-mark"><svg width="38" height="18" viewBox="0 0 2574.62 1200" aria-hidden="true"><use href="#i-logo"/></svg></span>
         <span>CODANTRIX <span class="sep">·</span> LABS</span>
       </a>
       <div class="nav-links">
-        <a href="#services">Services</a>
-        <a href="#how">Process</a>
         <a href="/work/">Work</a>
-        <a href="/studio/">Studio</a>
+        <a href="/#research">Research</a>
+        <a href="/writing/">Writing</a>
+        <a href="/founder/">Founder</a>
       </div>
-      <a href="#contact" class="nav-cta">Book a call <svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+      <a href="https://hassanalimehdi.com/about/" class="nav-cta">hassanalimehdi.com <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </nav>
@@ -768,73 +912,40 @@
     <div class="hero-grid">
       <div>
         <div class="hero-pill">
-          <span class="badge">v3.2</span>
-          <span>Production agentic systems for SaaS &amp; ops teams</span>
+          <span class="badge">Live</span>
+          <span>The Pakistani Banknote Reader is public</span>
         </div>
-        <h1>We ship <span class="highlight">agents</span>,<br/>not <span class="strike">slide decks</span>.</h1>
-        <p class="lede">Codantrix Labs designs and builds multi-agent production systems. Orchestration, retrieval, evals, and the boring infra that makes agents actually work in production. Fixed scope. Fixed price. Six weeks to ship.</p>
+        <h1>Codantrix Labs.<br/><span class="highlight">AI projects, built in the open.</span></h1>
+        <p class="lede">Codantrix Labs is my independent AI lab. I'm Hassan Ali Mehdi, an AI engineer in Lahore. I build my own AI projects here and publish the code, the numbers and what broke. My day job is AI Systems Engineer at Product Faculty.</p>
         <div class="hero-ctas">
-          <a href="#contact" class="btn primary">Book a 30-min scope <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></a>
-          <a href="#how" class="btn ghost">See how we work</a>
+          <a href="https://boltanote.vercel.app" target="_blank" rel="noopener noreferrer" class="btn primary">Try the Banknote Reader <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></a>
+          <a href="/founder/" class="btn ghost">About me <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="hero-details">
+          <span><strong>Started</strong> 2023, as Technologistics.pk</span>
+          <span><strong>Registered</strong> Codantrix Labs, SECP, 2025</span>
         </div>
       </div>
 
-      <div class="hero-diagram">
-        <span class="corner-label cl-tl">Fig. 01 · System topology</span>
-        <span class="corner-label cl-tr">Rev. 26-04</span>
-        <span class="corner-label cl-bl">Scale 1:1</span>
-        <span class="corner-label cl-br">● Live</span>
-        <svg viewBox="0 0 480 400" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5e584d"/></marker>
-            <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff6b35"/></marker>
-          </defs>
-          <rect x="20" y="40" width="440" height="320" stroke="rgba(237, 229, 214, 0.07)" stroke-width="1" fill="none" rx="8"/>
-          <line x1="20" y1="68" x2="460" y2="68" stroke="rgba(237, 229, 214, 0.07)" stroke-dasharray="2 4"/>
-          <text x="40" y="60" fill="#5e584d" font-family="Poppins, sans-serif" font-weight="500" font-size="10">Production agent flow</text>
-          <text x="460" y="60" text-anchor="end" fill="#5e584d" font-family="Poppins, sans-serif" font-weight="500" font-size="10">Codantrix · v3.2</text>
-
-          <rect x="40" y="180" width="100" height="50" stroke="#5e584d" stroke-width="1" fill="#15130f" rx="8"/>
-          <text x="90" y="200" text-anchor="middle" fill="#a39d8e" font-family="Outfit, sans-serif" font-weight="500" font-size="11">Input</text>
-          <text x="90" y="216" text-anchor="middle" fill="#5e584d" font-family="Poppins, sans-serif" font-weight="400" font-size="9">user task</text>
-
-          <rect x="190" y="180" width="100" height="50" stroke="#ff6b35" stroke-width="1" fill="#15130f" rx="8"/>
-          <text x="240" y="200" text-anchor="middle" fill="#ff6b35" font-family="Outfit, sans-serif" font-weight="600" font-size="11">Orchestrator</text>
-          <text x="240" y="216" text-anchor="middle" fill="#a39d8e" font-family="Poppins, sans-serif" font-weight="400" font-size="9">router · memory</text>
-          <circle cx="190" cy="180" r="2" fill="#ff6b35"/>
-          <circle cx="290" cy="180" r="2" fill="#ff6b35"/>
-          <circle cx="190" cy="230" r="2" fill="#ff6b35"/>
-          <circle cx="290" cy="230" r="2" fill="#ff6b35"/>
-
-          <rect x="340" y="100" width="100" height="40" stroke="#5e584d" stroke-width="1" fill="#15130f" rx="8"/>
-          <text x="390" y="118" text-anchor="middle" fill="#ede5d6" font-family="Outfit, sans-serif" font-weight="500" font-size="10">Research</text>
-          <text x="390" y="130" text-anchor="middle" fill="#5e584d" font-family="Poppins, sans-serif" font-weight="400" font-size="9">tools · search</text>
-
-          <rect x="340" y="190" width="100" height="40" stroke="#5e584d" stroke-width="1" fill="#15130f" rx="8"/>
-          <text x="390" y="208" text-anchor="middle" fill="#ede5d6" font-family="Outfit, sans-serif" font-weight="500" font-size="10">RAG</text>
-          <text x="390" y="220" text-anchor="middle" fill="#5e584d" font-family="Poppins, sans-serif" font-weight="400" font-size="9">pgvector</text>
-
-          <rect x="340" y="270" width="100" height="40" stroke="#5e584d" stroke-width="1" fill="#15130f" rx="8"/>
-          <text x="390" y="288" text-anchor="middle" fill="#ede5d6" font-family="Outfit, sans-serif" font-weight="500" font-size="10">Action</text>
-          <text x="390" y="300" text-anchor="middle" fill="#5e584d" font-family="Poppins, sans-serif" font-weight="400" font-size="9">tools · exec</text>
-
-          <line x1="140" y1="205" x2="186" y2="205" stroke="#ff6b35" stroke-width="1" marker-end="url(#arrowAccent)"/>
-          <line x1="290" y1="195" x2="338" y2="120" stroke="#5e584d" stroke-width="1" marker-end="url(#arrow)"/>
-          <line x1="290" y1="205" x2="338" y2="210" stroke="#5e584d" stroke-width="1" marker-end="url(#arrow)"/>
-          <line x1="290" y1="220" x2="338" y2="290" stroke="#5e584d" stroke-width="1" marker-end="url(#arrow)"/>
-          <path d="M 340 130 Q 310 140 296 200" stroke="rgba(237,229,214,0.13)" stroke-width="1" stroke-dasharray="2 3" fill="none"/>
-          <path d="M 340 280 Q 310 270 296 220" stroke="rgba(237,229,214,0.13)" stroke-width="1" stroke-dasharray="2 3" fill="none"/>
-
-          <text x="240" y="260" text-anchor="middle" fill="#5e584d" font-family="Poppins, sans-serif" font-weight="400" font-size="10">↓ aggregate</text>
-          <rect x="190" y="280" width="100" height="40" stroke="#5e584d" stroke-width="1" fill="#15130f" rx="8"/>
-          <text x="240" y="298" text-anchor="middle" fill="#a39d8e" font-family="Outfit, sans-serif" font-weight="500" font-size="11">Output</text>
-          <text x="240" y="310" text-anchor="middle" fill="#5e584d" font-family="Poppins, sans-serif" font-weight="400" font-size="9">production response</text>
-
-          <text x="30" y="378" fill="#5e584d" font-family="Poppins, sans-serif" font-weight="400" font-size="10">latency 1.2s</text>
-          <text x="240" y="378" text-anchor="middle" fill="#5e584d" font-family="Poppins, sans-serif" font-weight="400" font-size="10">tokens 14k</text>
-          <text x="450" y="378" text-anchor="end" fill="#ff6b35" font-family="Poppins, sans-serif" font-weight="500" font-size="10">status ok</text>
-        </svg>
-      </div>
+      <figure class="workflow-example" aria-labelledby="workflow-title">
+        <figcaption>
+          <span class="workflow-label">Built and public</span>
+          <h2 id="workflow-title">A banknote, read aloud.</h2>
+        </figcaption>
+        <div class="workflow-input">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+          <div><span>Phone camera, any browser</span><p>“Point it at a note.”</p></div>
+        </div>
+        <ol class="workflow-steps">
+          <li><span class="workflow-number" aria-hidden="true">01</span><div><h3>Read the note</h3><p>A small vision model runs in the browser, offline.</p></div></li>
+          <li><span class="workflow-number" aria-hidden="true">02</span><div><h3>Wait until it's sure</h3><p>It speaks only when three frames agree.</p></div></li>
+          <li><span class="workflow-number" aria-hidden="true">03</span><div><h3>Say the value</h3><p>Out loud, in Urdu or English.</p></div></li>
+        </ol>
+        <div class="workflow-review">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m8 12 3 3 5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><strong>92.1% on other people's photos.</strong><span>63 photos it never trained on. Wrong value said: none.</span></div>
+        </div>
+      </figure>
     </div>
   </div>
 </section>
@@ -843,123 +954,9 @@
 <section class="stack-strip">
   <div class="wrap">
     <div class="row">
-      <span class="label">Stack we ship on</span>
+      <span class="label">What I build with</span>
       <div class="items">
-        <span>Next.js</span><span>Python</span><span>OpenAI</span><span>Claude</span><span>LangGraph</span><span>Postgres</span><span>pgvector</span><span>AWS</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section class="section" id="services">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-eyebrow"><span class="num">01</span><span class="bar"></span><span class="name">Services</span></div>
-      <h2 class="sec-title">Two engagements. <span class="muted">Both fixed-scope, fixed-price, no hourly billing.</span></h2>
-    </div>
-
-    <div class="bento-services">
-      <!-- TIER A — FEATURED -->
-      <div class="card tier featured">
-        <div class="head">
-          <div>
-            <div class="tier-tag"><span class="badge-dot"></span>Tier A — Production system</div>
-            <div class="tier-name">Multi-agent platform, end-to-end.</div>
-          </div>
-          <div class="price-block">
-            <div class="price">$15 — 30K</div>
-            <div class="duration">6 — 10 weeks</div>
-          </div>
-        </div>
-        <p class="tier-desc">For ops, sales, dispatch, and field teams who need autonomous workflows running reliably. Orchestration, observability, evals, and a client-facing surface.</p>
-        <ul class="features">
-          <li><span class="check"><svg><use href="#i-check"/></svg></span><span>Multi-agent orchestration with hierarchical retrieval</span></li>
-          <li><span class="check"><svg><use href="#i-check"/></svg></span><span>Client-facing dashboard or portal layer</span></li>
-          <li><span class="check"><svg><use href="#i-check"/></svg></span><span>Production observability + agent eval suite</span></li>
-          <li><span class="check"><svg><use href="#i-check"/></svg></span><span>Domain-specific RAG over your data</span></li>
-          <li><span class="check"><svg><use href="#i-check"/></svg></span><span>30-day post-launch support included</span></li>
-        </ul>
-        <a href="#contact" class="tier-cta">Scope a Tier A engagement <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></a>
-      </div>
-
-      <!-- TIER B -->
-      <div class="card tier">
-        <div class="head">
-          <div>
-            <div class="tier-tag"><span class="badge-dot"></span>Tier B — Agentic MVP</div>
-            <div class="tier-name">From idea to working MVP in 6 weeks.</div>
-          </div>
-          <div class="price-block">
-            <div class="price">$8 — 15K</div>
-            <div class="duration">4 — 6 weeks</div>
-          </div>
-        </div>
-        <p class="tier-desc">For founders validating an agentic product idea. Single-domain multi-agent system, owned codebase, real users.</p>
-        <ul class="features">
-          <li><span class="check"><svg><use href="#i-check"/></svg></span><span>Multi-agent architecture, not chatbot wrappers</span></li>
-          <li><span class="check"><svg><use href="#i-check"/></svg></span><span>Owned Next.js + FastAPI codebase</span></li>
-          <li><span class="check"><svg><use href="#i-check"/></svg></span><span>Production deploy on day 30</span></li>
-          <li><span class="check"><svg><use href="#i-check"/></svg></span><span>Two iteration rounds inside SOW</span></li>
-        </ul>
-        <a href="#contact" class="tier-cta ghost">Scope a Tier B engagement <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section class="section" id="how">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-eyebrow"><span class="num">02</span><span class="bar"></span><span class="name">Process</span></div>
-      <h2 class="sec-title">Four phases. Six weeks. <span class="muted">One production system.</span></h2>
-    </div>
-
-    <div class="process-frame">
-      <div class="process-meta">
-        <span><span class="label">Doc id</span>codantrix.process</span>
-        <span><span class="label">Engagement</span>Tier A · Tier B</span>
-        <span><span class="label">Duration</span>4 — 10 weeks</span>
-        <span><span class="label">Rev</span>26-04</span>
-      </div>
-      <div class="process-flow">
-        <div class="process-step">
-          <div class="ph-icon-row">
-            <div class="icon-wrap"><svg><use href="#i-compass"/></svg></div>
-            <div class="ph-num">01 · Map</div>
-          </div>
-          <h4>Map the agent surface</h4>
-          <p>Two-day discovery on workflows, decision points, data sources. Output: agent architecture spec + scoped SOW.</p>
-          <span class="duration-tag">3 — 5 days</span>
-        </div>
-        <div class="process-step">
-          <div class="ph-icon-row">
-            <div class="icon-wrap"><svg><use href="#i-circuit"/></svg></div>
-            <div class="ph-num">02 · Build</div>
-          </div>
-          <h4>Build the spine</h4>
-          <p>Orchestration, memory, retrieval, tool calls go in first. Stateless before stateful, deterministic before probabilistic.</p>
-          <span class="duration-tag">2 — 3 weeks</span>
-        </div>
-        <div class="process-step">
-          <div class="ph-icon-row">
-            <div class="icon-wrap"><svg><use href="#i-wire"/></svg></div>
-            <div class="ph-num">03 · Wire</div>
-          </div>
-          <h4>Wire the agents</h4>
-          <p>Domain agents wired into the spine with eval suite. Every agent has a fail mode and a rollback path.</p>
-          <span class="duration-tag">2 — 3 weeks</span>
-        </div>
-        <div class="process-step">
-          <div class="ph-icon-row">
-            <div class="icon-wrap"><svg><use href="#i-ship"/></svg></div>
-            <div class="ph-num">04 · Ship</div>
-          </div>
-          <h4>Ship to production</h4>
-          <p>Deployed to your infra or ours. Loom walkthrough, runbook, 30-day support. Code is yours.</p>
-          <span class="duration-tag">1 week + 30d</span>
-        </div>
+        <span>Python</span><span>FastAPI</span><span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span><span>LLM APIs</span><span>RAG</span><span>Docker</span><span>Cloudflare Workers</span>
       </div>
     </div>
   </div>
@@ -969,254 +966,151 @@
 <section class="section" id="work">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-eyebrow"><span class="num">03</span><span class="bar"></span><span class="name">Selected work</span></div>
-      <h2 class="sec-title">Five systems shipped. <span class="muted">Names anonymized pending client clearance.</span></h2>
+      <div class="sec-eyebrow"><span class="num">01</span><span class="bar"></span><span class="name">Work</span></div>
+      <h2 class="sec-title">What I've built. <span class="muted">And what my part was.</span></h2>
     </div>
 
     <div class="bento-work">
-      <div class="work-card span-2 diagram-card">
+      <div class="work-card span-2">
         <div class="meta">
-          <span class="vertical"><svg><use href="#i-building"/></svg> Real estate · Operations</span>
-          <span class="duration">8 weeks · Tier A</span>
+          <span class="vertical"><svg><use href="#i-target"/></svg> Accessibility · Computer vision</span>
+          <span class="duration">My own · Public</span>
         </div>
-        <h4>Tenant-ops copilot for a US property management platform.</h4>
-        <p>Multi-agent system handling lease ingest, maintenance triage, tenant comms. Three specialist agents wired through a routing orchestrator with eval gating before action.</p>
-        <div class="outcome"><svg><use href="#i-target"/></svg> Ticket resolution: 38 hrs → 6 hrs (− 84%)</div>
-        <div class="stack">
-          <span>Next.js</span><span>Claude</span><span>LangGraph</span><span>pgvector</span><span>AWS</span>
-        </div>
-        <svg class="system-diag" viewBox="0 0 600 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5e584d"/></marker>
-            <marker id="arr2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff6b35"/></marker>
-          </defs>
-          <rect x="0" y="30" width="80" height="20" stroke="#5e584d" fill="#15130f" rx="6"/>
-          <text x="40" y="44" text-anchor="middle" fill="#a39d8e" font-family="Outfit, sans-serif" font-weight="500" font-size="10">Intake</text>
-          <line x1="80" y1="40" x2="118" y2="40" stroke="#ff6b35" marker-end="url(#arr2a)"/>
-          <rect x="120" y="30" width="100" height="20" stroke="#ff6b35" fill="#15130f" rx="6"/>
-          <text x="170" y="44" text-anchor="middle" fill="#ff6b35" font-family="Outfit, sans-serif" font-weight="600" font-size="10">Router</text>
-          <line x1="220" y1="40" x2="258" y2="20" stroke="#5e584d" marker-end="url(#arr2)"/>
-          <line x1="220" y1="40" x2="258" y2="40" stroke="#5e584d" marker-end="url(#arr2)"/>
-          <line x1="220" y1="40" x2="258" y2="60" stroke="#5e584d" marker-end="url(#arr2)"/>
-          <rect x="260" y="10" width="80" height="20" stroke="#5e584d" fill="#15130f" rx="6"/>
-          <text x="300" y="24" text-anchor="middle" fill="#a39d8e" font-family="Outfit, sans-serif" font-weight="500" font-size="10">Lease</text>
-          <rect x="260" y="30" width="80" height="20" stroke="#5e584d" fill="#15130f" rx="6"/>
-          <text x="300" y="44" text-anchor="middle" fill="#a39d8e" font-family="Outfit, sans-serif" font-weight="500" font-size="10">Maint</text>
-          <rect x="260" y="50" width="80" height="20" stroke="#5e584d" fill="#15130f" rx="6"/>
-          <text x="300" y="64" text-anchor="middle" fill="#a39d8e" font-family="Outfit, sans-serif" font-weight="500" font-size="10">Comms</text>
-          <line x1="340" y1="20" x2="378" y2="40" stroke="#5e584d" marker-end="url(#arr2)"/>
-          <line x1="340" y1="40" x2="378" y2="40" stroke="#5e584d" marker-end="url(#arr2)"/>
-          <line x1="340" y1="60" x2="378" y2="40" stroke="#5e584d" marker-end="url(#arr2)"/>
-          <rect x="380" y="30" width="80" height="20" stroke="#ff6b35" fill="#15130f" rx="6"/>
-          <text x="420" y="44" text-anchor="middle" fill="#ff6b35" font-family="Outfit, sans-serif" font-weight="600" font-size="10">Eval</text>
-          <line x1="460" y1="40" x2="498" y2="40" stroke="#ff6b35" marker-end="url(#arr2a)"/>
-          <rect x="500" y="30" width="80" height="20" stroke="#5e584d" fill="#15130f" rx="6"/>
-          <text x="540" y="44" text-anchor="middle" fill="#a39d8e" font-family="Outfit, sans-serif" font-weight="500" font-size="10">Action</text>
-        </svg>
+        <h4>Pakistani Banknote Reader.</h4>
+        <p>A talking banknote reader for blind people. Point a phone at a note and it speaks the value in Urdu or English, offline. 92.1% accurate on other people's photos.</p>
+        <div class="stack"><span>Python</span><span>MobileNetV3</span><span>ONNX</span><span>Offline web app</span></div>
+        <p class="case-links"><a href="https://boltanote.vercel.app" target="_blank" rel="noopener noreferrer">Live app</a> · <a href="https://github.com/Hassan-Ali-Mehdi-3024/boltanote" target="_blank" rel="noopener noreferrer">Code</a> · <a href="https://youtu.be/P0O-qhMldGI" target="_blank" rel="noopener noreferrer">4-minute film</a></p>
       </div>
 
       <div class="work-card">
-        <div class="meta"><span class="vertical"><svg><use href="#i-route"/></svg> Field ops · Dispatch</span><span class="duration">10w · A</span></div>
-        <h4>Autonomous dispatch agent for a North American service network.</h4>
-        <p>Routing, scheduling, customer comms agents wired into existing CRM.</p>
-        <div class="outcome"><svg><use href="#i-target"/></svg> 24/7 coverage · 0 new hires</div>
-        <div class="stack"><span>FastAPI</span><span>OpenAI</span><span>Postgres</span></div>
+        <div class="meta"><span class="vertical"><svg><use href="#i-tools"/></svg> Construction</span><span class="duration">My own client build</span></div>
+        <h4>Construction project platform.</h4>
+        <p>Project tracking, client progress dashboards, inventory, and investor portals with live returns. One database, three tailored views.</p>
       </div>
 
       <div class="work-card">
-        <div class="meta"><span class="vertical"><svg><use href="#i-tools"/></svg> Construction · Estimation</span><span class="duration">6w · A</span></div>
-        <h4>Quote-generation system for a regional contractor.</h4>
-        <p>Doc-aware agents reading drawings, pulling supplier prices, drafting client quotes.</p>
-        <div class="outcome"><svg><use href="#i-target"/></svg> Turnaround: 3 days → 4 hrs</div>
-        <div class="stack"><span>Python</span><span>Claude</span><span>Milvus</span></div>
+        <div class="meta"><span class="vertical"><svg><use href="#i-cap"/></svg> EdTech</span><span class="duration">Semester project</span></div>
+        <h4>Document-to-tutor app.</h4>
+        <p>Upload a document and get quizzes, flashcards and a chat tutor grounded in it. Built with two classmates. The code is private.</p>
       </div>
 
-      <div class="work-card">
-        <div class="meta"><span class="vertical"><svg><use href="#i-cap"/></svg> EdTech · Learning</span><span class="duration">5w · B</span></div>
-        <h4>AI exam-prep platform with PDF chat + MCQ generation.</h4>
-        <p>Conversational document agent over student coursework with auto-generated practice questions.</p>
-        <div class="outcome"><svg><use href="#i-target"/></svg> MVP shipped on day 30</div>
-        <div class="stack"><span>Next.js</span><span>OpenAI</span><span>Supabase</span></div>
-      </div>
-
-      <div class="work-card">
-        <div class="meta"><span class="vertical"><svg><use href="#i-doc"/></svg> Document AI · Arabic</span><span class="duration">7w · A</span></div>
-        <h4>Arabic RAG pipeline over 100 regulatory PDFs.</h4>
-        <p>Open-source Arabic LLM stack with hierarchical retrieval over Milvus.</p>
-        <div class="outcome"><svg><use href="#i-target"/></svg> 100 PDFs · open-weight stack</div>
-        <div class="stack"><span>Milvus</span><span>Llama</span><span>Python</span></div>
+      <div class="work-card span-2">
+        <div class="meta"><span class="vertical"><svg><use href="#i-building"/></svg> Team work</span><span class="duration">CodAgentic · 2025</span></div>
+        <h4>Team work at CodAgentic.</h4>
+        <p>As part of CodAgentic's team I worked on a real-estate deal copilot, a field-service operations system and a UK data-extraction pipeline. Those products belong to CodAgentic.</p>
+        <p class="case-links"><a href="/work/">All work, and what my part was</a></p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- BUILD VS BUY -->
-<section class="section">
+<!-- RESEARCH -->
+<section class="section" id="research">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-eyebrow"><span class="num">04</span><span class="bar"></span><span class="name">Build vs buy</span></div>
-      <h2 class="sec-title">When to hire us. <span class="muted">When to use Lindy or Relevance instead.</span></h2>
+      <div class="sec-eyebrow"><span class="num">02</span><span class="bar"></span><span class="name">Research</span></div>
+      <h2 class="sec-title">Five journal papers. <span class="muted">Co-authored, 2026.</span></h2>
     </div>
-
-    <p class="compare-lede">
-      No-code agent platforms are good. For some teams they are the right answer. We will tell you which one you are on the scope call. Here is the honest version.
-    </p>
-
-    <div class="compare-wrap">
-      <table class="compare">
-        <colgroup>
-          <col class="col-label" />
-          <col class="col-alt" />
-          <col class="col-alt" />
-          <col class="col-us" />
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col" aria-hidden="true"></th>
-            <th scope="col" class="th-alt">No-code platforms</th>
-            <th scope="col" class="th-alt">Generic dev shop</th>
-            <th scope="col" class="th-us">
-              <span class="us-tag"><span class="us-dot"></span>Codantrix Labs</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Time to first agent</th>
-            <td>Days</td>
-            <td>2 — 3 months</td>
-            <td class="us-cell">4 — 10 weeks</td>
-          </tr>
-          <tr>
-            <th scope="row">Custom logic above platform ceiling</th>
-            <td><span class="status no"><span class="i"><svg><use href="#i-x"/></svg></span>Limited</span></td>
-            <td><span class="status maybe"><span class="i"><svg><use href="#i-tilde"/></svg></span>Maybe</span></td>
-            <td class="us-cell"><span class="status yes"><span class="i"><svg><use href="#i-check"/></svg></span>Yes</span></td>
-          </tr>
-          <tr>
-            <th scope="row">Owned codebase</th>
-            <td><span class="status no"><span class="i"><svg><use href="#i-x"/></svg></span>No</span></td>
-            <td><span class="status yes"><span class="i"><svg><use href="#i-check"/></svg></span>Yes</span></td>
-            <td class="us-cell"><span class="status yes"><span class="i"><svg><use href="#i-check"/></svg></span>Yes</span></td>
-          </tr>
-          <tr>
-            <th scope="row">Production observability + evals</th>
-            <td><span class="status maybe"><span class="i"><svg><use href="#i-tilde"/></svg></span>Basics</span></td>
-            <td><span class="status no"><span class="i"><svg><use href="#i-x"/></svg></span>Rare</span></td>
-            <td class="us-cell"><span class="status yes"><span class="i"><svg><use href="#i-check"/></svg></span>Default</span></td>
-          </tr>
-          <tr>
-            <th scope="row">On-prem or VPC deploy</th>
-            <td><span class="status no"><span class="i"><svg><use href="#i-x"/></svg></span>Hosted only</span></td>
-            <td><span class="status maybe"><span class="i"><svg><use href="#i-tilde"/></svg></span>Possible</span></td>
-            <td class="us-cell"><span class="status yes"><span class="i"><svg><use href="#i-check"/></svg></span>Yes</span></td>
-          </tr>
-          <tr>
-            <th scope="row">Best for</th>
-            <td>Sales / support under platform ceiling</td>
-            <td>Generic web + AI features</td>
-            <td class="us-cell">Production multi-agent with bespoke logic</td>
-          </tr>
-        </tbody>
-      </table>
+    <p class="compare-lede proof-note">IoT security, anomaly detection, explainable machine learning and sales forecasting. <a href="https://scholar.google.com/citations?user=Ht7rA5kAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> · <a href="https://orcid.org/0009-0004-2319-1994" target="_blank" rel="noopener noreferrer">ORCID</a></p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-num">P.01</div>
+        <div>
+          <div class="faq-q"><a href="https://abbdm.com/index.php/Journal/article/view/528" target="_blank" rel="noopener noreferrer">An Enhanced Technique for Retail Sales Forecasting based on Machine Learning and Hybrid Models</a></div>
+          <div class="faq-a"><em>The Asian Bulletin of Big Data Management 6(1)</em>, Mar 2026. <a href="https://abbdm.com/index.php/Journal/article/view/528" target="_blank" rel="noopener noreferrer">abbdm.com</a></div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-num">P.02</div>
+        <div>
+          <div class="faq-q"><a href="https://abbdm.com/index.php/Journal/article/view/529" target="_blank" rel="noopener noreferrer">An Enhanced 6G-Enabled IoT Network Security Framework Using Edge AI and Machine Learning: A CNN-LSTM Approach for Real-Time Intrusion Detection</a></div>
+          <div class="faq-a"><em>The Asian Bulletin of Big Data Management 6(1)</em>, Mar 2026. <a href="https://abbdm.com/index.php/Journal/article/view/529" target="_blank" rel="noopener noreferrer">abbdm.com</a></div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-num">P.03</div>
+        <div>
+          <div class="faq-q"><a href="https://doi.org/10.5281/zenodo.22542631" target="_blank" rel="noopener noreferrer">An Enhanced 6G-Enabled IoT Network Security Framework Using Edge AI and Machine Learning</a></div>
+          <div class="faq-a"><em>Annual Methodological Archive Research Review 4(1)</em>, Jan 2026. <a href="https://doi.org/10.5281/zenodo.22542631" target="_blank" rel="noopener noreferrer">DOI 10.5281/zenodo.22542631</a></div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-num">P.04</div>
+        <div>
+          <div class="faq-q"><a href="https://doi.org/10.5281/zenodo.23943313" target="_blank" rel="noopener noreferrer">Designing Trustworthy Explainable Machine Learning Framework for Cyber Security Threat Analytics for Real-Time Threat Detection in Edge Computing</a></div>
+          <div class="faq-a"><em>Annual Methodological Archive Research Review 4(2)</em>, Feb 2026. <a href="https://doi.org/10.5281/zenodo.23943313" target="_blank" rel="noopener noreferrer">DOI 10.5281/zenodo.23943313</a></div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-num">P.05</div>
+        <div>
+          <div class="faq-q"><a href="https://doi.org/10.5281/zenodo.23761566" target="_blank" rel="noopener noreferrer">An Efficient Machine Learning and Deep Learning-Enabled Anomaly Detection and Recovery in Academic &amp; Industrial Applications Based on IoT and IIoTs</a></div>
+          <div class="faq-a"><em>Annual Methodological Archive Research Review 4(3)</em>, Mar 2026. <a href="https://doi.org/10.5281/zenodo.23761566" target="_blank" rel="noopener noreferrer">DOI 10.5281/zenodo.23761566</a></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- STUDIO -->
-<section class="section" id="studio">
+<!-- THE LAB -->
+<section class="section" id="lab">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-eyebrow"><span class="num">05</span><span class="bar"></span><span class="name">Studio</span></div>
-      <h2 class="sec-title">Founded 2023, in Lahore. <span class="muted">Small on purpose.</span></h2>
+      <div class="sec-eyebrow"><span class="num">03</span><span class="bar"></span><span class="name">The lab</span></div>
+      <h2 class="sec-title">Since 2023, in Lahore. <span class="muted">One engineer, building in public.</span></h2>
     </div>
 
     <div class="studio-grid">
       <div class="studio-prose">
-        <div class="label">The studio thesis</div>
-        <p>Codantrix Labs builds production agentic systems for SaaS, ops, and platform teams. We exist because most AI engagements end in a slide deck. We end in a deploy.</p>
-        <p>The studio is small on purpose. One founder, contractors on demand, no project managers between you and the engineer writing your code. SOW first, weekly milestones, IP transfers on final payment.</p>
-        <p>Registered with SECP in Pakistan as Codantrix Labs (formerly Technologistics, founded 2023). Working with teams across US and EU time zones, with overlap built into every engagement.</p>
+        <div class="label">What the lab is</div>
+        <p>I started Technologistics.pk in 2023, in my first semester of university, and took contract work for an outsourcing firm. In 2025 I renamed it Codantrix Labs and registered it with the SECP.</p>
+        <p>Since March 2026 I've worked full-time as an AI Systems Engineer at Product Faculty. Codantrix Labs is now my independent lab: I build and publish my own projects here, and I'm not taking client builds.</p>
+        <p>Next in the works: GraspEdge, an agentic visual teaching platform. It shows up in <a href="/field-notes/" class="case-link-inline">field notes</a> first.</p>
         <div class="studio-stats">
-          <div class="stat"><div class="label">Founded</div><div class="value">2023</div></div>
-          <div class="stat"><div class="label">Production systems</div><div class="value"><span class="accent">5</span></div></div>
-          <div class="stat"><div class="label">Verticals shipped</div><div class="value">4</div></div>
-          <div class="stat"><div class="label">Avg. cycle</div><div class="value">6 wks</div></div>
+          <div class="stat"><div class="label">Coding since</div><div class="value">2019</div></div>
+          <div class="stat"><div class="label">Lab started</div><div class="value">2023</div></div>
+          <div class="stat"><div class="label">Papers in 2026</div><div class="value"><span class="accent">5</span></div></div>
+          <div class="stat"><div class="label">Public projects</div><div class="value">1</div></div>
         </div>
       </div>
 
       <div class="founder-card">
         <div class="founder-photo">HM</div>
-        <div class="role">Founder · Engineering</div>
+        <div class="role">Founder</div>
         <h4>Hassan Ali Mehdi</h4>
-        <p>Six years shipping software. Former president of the AI Society at The Superior University, Lahore. BSCS '26. Builds agentic systems end-to-end — architecture, agents, frontend, deploy. Treats SOW like a contract because it is one.</p>
+        <p>AI engineer in Lahore. AI Systems Engineer at Product Faculty and founder of Codantrix Labs. Coding since 2019.</p>
         <div class="founder-links">
-          <a href="https://linkedin.com/in/hassan-ali-mehdi"><svg width="13" height="13"><use href="#i-linkedin"/></svg> LinkedIn</a>
-          <a href="https://github.com/hassan-ali-mehdi-3024"><svg width="13" height="13"><use href="#i-github"/></svg> GitHub</a>
-          <a href="https://hassanalimehdi.dev"><svg width="13" height="13"><use href="#i-ext"/></svg> Personal</a>
+          <a href="/founder/"><svg width="13" height="13"><use href="#i-arrow"/></svg> Founder page</a>
+          <a href="https://www.linkedin.com/in/hassan-ali-mehdi"><svg width="13" height="13"><use href="#i-linkedin"/></svg> LinkedIn</a>
+          <a href="https://github.com/Hassan-Ali-Mehdi-3024"><svg width="13" height="13"><use href="#i-github"/></svg> GitHub</a>
+          <a href="https://hassanalimehdi.com/about/"><svg width="13" height="13"><use href="#i-ext"/></svg> hassanalimehdi.com</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="section">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-eyebrow"><span class="num">06</span><span class="bar"></span><span class="name">Common questions</span></div>
-      <h2 class="sec-title">Questions every Tier A buyer asks. <span class="muted">Answered before the call.</span></h2>
-    </div>
-
-    <div class="faq-list">
-      <div class="faq-item">
-        <div class="faq-num">Q.01</div>
-        <div>
-          <div class="faq-q">How is pricing structured?</div>
-          <div class="faq-a">Fixed-price per engagement. 50% upfront non-refundable retainer, 50% on delivery. No hourly billing. SOW signed before any work begins. Change requests get their own SOW.</div>
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-num">Q.02</div>
-        <div>
-          <div class="faq-q">Who owns the IP and code?</div>
-          <div class="faq-a">You do. IP transfers on final payment. Code lives in your repo from day one. We do not maintain a "platform" you depend on after handoff. The studio takes nothing with it.</div>
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-num">Q.03</div>
-        <div>
-          <div class="faq-q">How do you work across time zones?</div>
-          <div class="faq-a">We operate on US and EU hours by default. Daily async updates plus one weekly sync. Lahore is GMT+5 — you ship a brief at end of your day, code is on your desk by morning.</div>
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-num">Q.04</div>
-        <div>
-          <div class="faq-q">What if we should use Lindy or Relevance instead?</div>
-          <div class="faq-a">Sometimes that is the right answer. We will tell you on the scope call. If your workflow fits inside a no-code platform, hire us only when you need custom logic, owned code, or VPC deploy that platforms cannot give you.</div>
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-num">Q.05</div>
-        <div>
-          <div class="faq-q">What happens after handoff?</div>
-          <div class="faq-a">30 days of post-launch support included. Beyond that, retainers for ongoing work or evolution. Most clients return for follow-up engagements rather than long retainers — that is a deliberate design choice.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FINAL CTA -->
+<!-- FINAL -->
 <section class="final" id="contact">
   <div class="wrap">
-    <h2>You bring the<br/>workflow. We<br/><span class="highlight">ship the agents.</span></h2>
-    <p>30-min scope call. No obligation, no slide deck. By the end you will know whether we are the right fit, what it will cost, and how long it will take.</p>
+    <h2>Read the code.<br/>Check the<br/><span class="highlight">numbers.</span></h2>
+    <p>Everything the lab builds is public: the app, the code and how it was measured. Field notes is one email a month on what I'm building and what broke.</p>
     <div class="hero-ctas">
-      <a href="/book/" class="btn primary">Book a 30-min scope <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></a>
+      <a href="https://github.com/Hassan-Ali-Mehdi-3024/boltanote" target="_blank" rel="noopener noreferrer" class="btn primary">Open the code <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></a>
       <a href="mailto:contact@codantrix.com" class="btn ghost">contact@codantrix.com</a>
     </div>
+
+    <!-- FIELD NOTES SIGNUP (SOURCE = home) -->
+    <form class="subscribe" action="/api/subscribe" method="post">
+      <input type="hidden" name="source" value="home" />
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <label class="sub-label" for="sub-email-home">Field notes. One email a month from the lab. No pitch.</label>
+      <div class="sub-row">
+        <input id="sub-email-home" class="sub-input" type="email" name="email" required placeholder="you@example.com" autocomplete="email" />
+        <button type="submit" class="btn primary">Get field notes</button>
+      </div>
+    </form>
+    <p class="sub-note">Double opt-in: nothing arrives until you confirm. One-click unsubscribe in every email. <a href="/privacy/">Privacy notice</a>, updated 2 December 2026.</p>
   </div>
 </section>
 
@@ -1225,34 +1119,35 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="col about">
-        <a href="#" class="wordmark">
-          <span class="logo-mark"><svg width="38" height="18" viewBox="0 0 2552.94 1200" aria-hidden="true"><use href="#i-logo"/></svg></span>
+        <a href="/" class="wordmark">
+          <span class="logo-mark"><svg width="38" height="18" viewBox="0 0 2574.62 1200" aria-hidden="true"><use href="#i-logo"/></svg></span>
           <span>CODANTRIX <span class="sep">·</span> LABS</span>
         </a>
-        <p>Production agentic systems studio. Founded 2023 in Lahore. Working with teams across US and EU time zones.</p>
+        <p>The independent AI lab of Hassan Ali Mehdi, an AI engineer in Lahore, Pakistan. Since 2023. Projects built and published in the open.</p>
       </div>
       <div class="col">
-        <h5>Studio</h5>
-        <a href="/studio/">About</a>
-        <a href="#services">Services</a>
-        <a href="#how">Process</a>
+        <h5>Lab</h5>
         <a href="/work/">Work</a>
+        <a href="/#research">Research</a>
+        <a href="/founder/">Founder</a>
+        <a href="/brand/">Brand</a>
       </div>
       <div class="col">
-        <h5>Founder</h5>
-        <a href="https://linkedin.com/in/hassan-ali-mehdi">LinkedIn</a>
-        <a href="https://github.com/hassan-ali-mehdi-3024">GitHub</a>
-        <a href="https://hassanalimehdi.dev">Personal site</a>
+        <h5>Field notes</h5>
+        <a href="/writing/">Writing</a>
+        <a href="/field-notes/">Get field notes</a>
+        <a href="/writing/rss.xml">RSS</a>
       </div>
       <div class="col">
-        <h5>Contact</h5>
-        <a href="mailto:contact@codantrix.com">contact@codantrix.com</a>
-        <a href="/book/">Book a call</a>
-        <a href="#">Lahore, Pakistan</a>
+        <h5>Elsewhere</h5>
+        <a href="https://hassanalimehdi.com/about/">hassanalimehdi.com</a>
+        <a href="https://www.linkedin.com/in/hassan-ali-mehdi">LinkedIn</a>
+        <a href="https://github.com/Hassan-Ali-Mehdi-3024">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=Ht7rA5kAAAAJ">Google Scholar</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Codantrix Labs · SECP-registered in Pakistan</span>
+      <span>© 2026 Codantrix Labs · SECP-registered in Pakistan · <a href="mailto:contact@codantrix.com">contact@codantrix.com</a></span>
       <span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
     </div>
     <div class="colophon">Set in Outfit &amp; Poppins. Hand-built. Hosted on Cloudflare.</div>

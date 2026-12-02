@@ -1,17 +1,20 @@
 /**
  * CORS allowlist for the Codantrix Labs Worker.
  *
- * The Worker lives at codantrix-labs.hassanalimehdi30.workers.dev; the
- * frontend lives at labs.codantrix.com. Every /api/* call from the chat
- * widget is therefore cross-origin and needs explicit CORS headers.
+ * Since the brand shift (2026-09-23) the site and the API are same-origin:
+ * labs.codantrix.com serves static pages and /api/* from one Worker, so the
+ * site's own fetches and form posts need no CORS at all. Browsers still send
+ * an Origin header on same-origin POSTs, so every Origin check here also
+ * accepts the request's own origin (this is what keeps local `wrangler dev`
+ * on any port working).
  *
- * Strategy: small allowlist of trusted origins. Echo the Origin header
- * back ONLY if it's on the list — never reflect arbitrary origins. Same
- * approach for OPTIONS preflight.
+ * The allowlist remains for cross-origin callers: the /book widget still
+ * calls the workers.dev host until site/book/index.html switches to
+ * same-origin, and that call carries Origin https://labs.codantrix.com.
  *
- * The workers.dev URL itself is intentionally NOT on the allowlist for
- * production browsers — it's only meant to be hit by the labs.codantrix.com
- * frontend or by dev tools (curl, etc., which don't send Origin).
+ * Strategy: echo the Origin header back ONLY if it's allowed — never reflect
+ * arbitrary origins. Same approach for OPTIONS preflight. Requests with no
+ * Origin (curl, server-to-server) get no CORS headers and are not blocked.
  */
 
 const ALLOWED_ORIGINS = new Set<string>([
@@ -20,10 +23,29 @@ const ALLOWED_ORIGINS = new Set<string>([
   "http://127.0.0.1:8787",
 ]);
 
+function sameOrigin(request: Request, origin: string): boolean {
+  try {
+    return new URL(request.url).origin === origin;
+  } catch {
+    return false;
+  }
+}
+
 function pickAllowedOrigin(request: Request): string | null {
   const origin = request.headers.get("Origin");
   if (!origin) return null;
-  return ALLOWED_ORIGINS.has(origin) ? origin : null;
+  return ALLOWED_ORIGINS.has(origin) || sameOrigin(request, origin) ? origin : null;
+}
+
+/**
+ * Origin gate for state-changing routes (lead, chat, subscribe). True when
+ * there is no Origin header (non-browser caller), when the Origin is the
+ * request's own origin, or when it's on the allowlist.
+ */
+export function isAllowedOrigin(request: Request): boolean {
+  const origin = request.headers.get("Origin");
+  if (!origin) return true;
+  return ALLOWED_ORIGINS.has(origin) || sameOrigin(request, origin);
 }
 
 /**

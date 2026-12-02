@@ -4,16 +4,23 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Founder — Hassan Ali Mehdi · Codantrix Labs</title>
-<meta name="description" content="Hassan Ali Mehdi, founder of Codantrix Labs. Seven years coding, three on production agentic systems. Lahore, Pakistan." />
+<meta name="description" content="Hassan Ali Mehdi is an AI engineer in Lahore: AI Systems Engineer at Product Faculty and founder of Codantrix Labs. Coding since 2019." />
 <meta property="og:title" content="Founder — Hassan Ali Mehdi · Codantrix Labs" />
-<meta property="og:description" content="Hassan Ali Mehdi, founder of Codantrix Labs. Seven years coding, three on production agentic systems." />
+<meta property="og:description" content="Hassan Ali Mehdi is an AI engineer in Lahore: AI Systems Engineer at Product Faculty and founder of Codantrix Labs. Coding since 2019." />
 <meta property="og:url" content="https://labs.codantrix.com/founder/" />
-<meta property="og:image" content="https://labs.codantrix.com/og.png" />
 <meta property="og:type" content="profile" />
-<meta name="twitter:card" content="summary_large_image" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://labs.codantrix.com/founder/" />
-<link rel="icon" href="/assets/img/favicon.ico" />
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#0b0a08" />
+<meta property="og:image" content="https://labs.codantrix.com/assets/brand/og/founder.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://labs.codantrix.com/assets/brand/og/founder.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -27,7 +34,7 @@
     --bg-elev: #131210;
     --ink: #ede5d6;
     --ink-soft: #a39d8e;
-    --ink-faint: #5e584d;
+    --ink-faint: #958d80;
     --line: rgba(237, 229, 214, 0.07);
     --line-strong: rgba(237, 229, 214, 0.13);
     --accent: #ff6b35;
@@ -130,8 +137,8 @@
   /* ============ FOUNDER HERO ============ */
   .founder-hero { padding: clamp(64px, 9vw, 120px) 0 clamp(40px, 6vw, 80px); position: relative; }
   .founder-hero::before {
-    content: ''; position: absolute; top: -200px; right: -10%;
-    width: 900px; height: 600px;
+    content: ''; position: absolute; top: -200px; right: 0;
+    width: min(900px, 100%); height: 600px;
     background: radial-gradient(ellipse at center, var(--accent-glow) 0%, transparent 60%);
     pointer-events: none; z-index: 0; filter: blur(80px); opacity: 0.5;
   }
@@ -381,6 +388,40 @@
     font-family: var(--body); font-weight: 400; font-size: 11px;
     color: var(--ink-faint); opacity: 0.7;
   }
+
+  /* Readable secondary text, visible navigation and keyboard access. */
+  :where(a, button, summary, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 5px;
+  }
+  :where(section[id], [id="choose-time"]) { scroll-margin-top: 110px; }
+  .sysbar .seg span { font-size: 12px; }
+  @media (max-width: 760px) {
+    nav.top .row { flex-wrap: wrap; gap: 8px 12px; padding: 12px 0 6px; }
+    nav.top .wordmark { font-size: 11px; letter-spacing: 0.08em; gap: 8px; }
+    nav.top .logo-mark svg { width: 30px; height: 15px; }
+    nav.top .nav-cta { padding: 11px 13px; font-size: 12px; min-height: 44px; }
+    nav.top .nav-links {
+      display: flex; order: 3; flex: 1 0 100%; flex-wrap: wrap; justify-content: space-between; gap: 0 2px;
+    }
+    nav.top .nav-links a {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 4px 6px; font-size: 13px; white-space: nowrap;
+    }
+    .sysbar .row { flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+    .sysbar .seg span { font-size: 11px; }
+    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 22px; }
+    .footer-grid .col { min-width: 0; }
+    .footer-grid .col.about, .footer-grid .col:last-child { grid-column: 1 / -1; }
+    .footer-grid .col a:not(.wordmark) { overflow-wrap: anywhere; }
+    :where(section[id], [id="choose-time"]) { scroll-margin-top: 135px; }
+  }
+  @media (max-width: 420px) {
+    nav.top .nav-links a { padding: 4px 3px; font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -390,8 +431,10 @@
   "url": "https://labs.codantrix.com/founder/",
   "mainEntity": {
     "@type": "Person",
+    "@id": "https://hassanalimehdi.com/#person",
     "name": "Hassan Ali Mehdi",
-    "jobTitle": "Engineering Lead, Founder",
+    "description": "AI engineer in Lahore, Pakistan. AI Systems Engineer at Product Faculty and founder of Codantrix Labs.",
+    "jobTitle": "Founder, Codantrix Labs",
     "worksFor": {
       "@type": "Organization",
       "name": "Codantrix Labs",
@@ -400,9 +443,11 @@
     "url": "https://labs.codantrix.com/founder/",
     "image": "https://labs.codantrix.com/assets/img/founder.jpg",
     "sameAs": [
-      "https://www.linkedin.com/in/hassan-ali-mehdi/",
-      "https://github.com/hassan-ali-mehdi-3024",
-      "https://hassanalimehdi.dev"
+      "https://hassanalimehdi.com/about/",
+      "https://www.linkedin.com/in/hassan-ali-mehdi",
+      "https://github.com/Hassan-Ali-Mehdi-3024",
+      "https://scholar.google.com/citations?user=Ht7rA5kAAAAJ",
+      "https://orcid.org/0009-0004-2319-1994"
     ],
     "address": {
       "@type": "PostalAddress",
@@ -419,8 +464,8 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-logo" viewBox="0 0 2552.94 1200">
-      <path fill="currentColor" d="M284.95,86.06c211.74-136.1,510.58-107.03,696.75,60.72,37.29,34.43,75.02,68.41,109.45,105.78,28.88,30.4,63.22,55.98,85.93,91.83-47.39,50.34-94.07,103.19-151.39,142.44-68.67-61.88-127.87-134.04-200.92-191.18-83.7-64.38-196.01-94.34-299.91-71.71-153.89,23.16-283.1,154.87-307.24,307.87-4.38,65.01-7.69,132.43,13.59,195.02,38.99,120.54,144.23,219.17,268.7,245.54,113.47,28.79,239.2-8.05,323.7-88.17,59.2-56.96,116.69-115.8,175.44-173.2,14.31-13.59,27-28.79,37.56-45.51-107.12-7.78-214.07,4.83-321.01,4.65-21.91,11.71-33,38.27-56.33,49.09-46.41,22.18-109.09,14.66-143.79-25.13-44.53-47.39-46.05-132.61,3.04-177.32,33-30.67,83.61-44.89,125.99-25.66,35.14,10.82,59.11,40.33,77.88,70.46,131.09,2.24,262.18,2.41,393.26,2.32,35.77,4.74,55.44-30.4,79.23-50.61,111.59-105.96,213.89-221.13,323.7-328.97,65.1-66.8,145.4-118.12,232.76-150.4,160.51-53.29,345.51-46.14,493.86,39.08,133.95,71.27,232.22,200.03,280.86,342.38,34.43,112.04,34.96,233.65,6.35,347.03-18.96,66.53-50.43,129.21-88.61,186.71-92.28,125.81-232.76,218.81-388.44,241.61-148.97,28.61-306.08-10.91-431.8-93.53-65.99-42.74-118.66-101.94-174.55-156.57-26.11-27.45-55.71-51.86-79.05-82-7.24-17.88,9.12-31.48,19.67-43.37,39.43-39.88,77.88-80.92,122.68-114.9,31.48,33.44,62.5,67.42,95.95,98.99,59.64,57.23,115.8,122.77,193.95,155.41,64.2,30.76,136.63,35.95,206.65,28.97,134.58-21.01,258.06-114.99,305.72-243.93,25.66-61.97,26.02-130.64,20.57-196.54-10.55-93.62-65.63-176.33-134.4-238.21-73.68-59.55-168.55-92.1-263.25-89.51-74.04,6.71-148.26,27.45-208.61,72.16-57.05,43.55-106.05,96.48-157.02,146.74-33.08,34.25-69.03,65.72-99.34,102.56,123.4.8,246.89,2.59,370.28-.36,21.37-38.54,57.14-74.49,104.35-73.95,55.89-7.06,107.93,32.28,127.33,83.07,7.33,40.15,7.15,86.65-22.89,118.12-41.76,57.76-136.18,62.06-184.29,10.37-10.91-10.91-19.67-23.79-28.79-36.21-139.85-3.67-279.52,5.45-419.37,2.32-24.41-.18-52.94-3.13-69.03,19.4-80.39,86.47-166.86,166.86-248.32,252.43-71.09,69.03-137.62,144.86-222.12,198.24-65.19,37.56-136.1,67.87-211.12,77.79-53.65,4.2-107.57,3.93-161.22,1.25C240.78,1161.95,18.22,922.93,1.41,656.91c-1.52-50.52-2.95-101.4,2.24-151.83C26.53,332.05,135.71,174.94,284.95,86.06Z"/>
+    <symbol id="i-logo" viewBox="0 0 2574.62 1200">
+      <path fill="currentColor" d="M1168.01 319.48L1024.27 175.74A600 600 0 1 0 1024.27 1024.26L1711.57 336.96A372 372 0 1 1 1711.57 863.04L1567.83 719.3L1406.61 880.52L1550.35 1024.26A600 600 0 1 0 1550.35 175.74L863.05 863.04A372 372 0 1 1 863.05 336.96L1006.79 480.7ZM600 549.84V650.16H1974.62V549.84ZM472.32 600A127.68 127.68 0 1 0 727.68 600A127.68 127.68 0 1 0 472.32 600ZM1846.94 600A127.68 127.68 0 1 0 2102.3 600A127.68 127.68 0 1 0 1846.94 600Z"/>
     </symbol>
   </defs>
 </svg>
@@ -429,9 +474,9 @@
 <div class="sysbar">
   <div class="wrap">
     <div class="row">
-      <div class="seg"><div class="pulse green"></div><span>System online · Lahore</span></div>
+      <div class="seg"><div class="pulse green"></div><span>Based in Lahore</span></div>
       <div class="seg optional"><span>Founder bio · First-person</span></div>
-      <div class="seg accent"><span>Updated April 2026</span></div>
+      <div class="seg accent"><span>Updated December 2026</span></div>
     </div>
   </div>
 </div>
@@ -441,17 +486,16 @@
   <div class="wrap">
     <div class="row">
       <a href="/" class="wordmark">
-        <span class="logo-mark"><svg width="38" height="18" viewBox="0 0 2552.94 1200" aria-hidden="true"><use href="#i-logo"/></svg></span>
+        <span class="logo-mark"><svg width="38" height="18" viewBox="0 0 2574.62 1200" aria-hidden="true"><use href="#i-logo"/></svg></span>
         <span>CODANTRIX <span class="sep">·</span> LABS</span>
       </a>
       <div class="nav-links">
-        <a href="/#services">Services</a>
-        <a href="/#how">Process</a>
         <a href="/work/">Work</a>
-        <a href="/studio/">Studio</a>
-        <a href="/founder/" class="active">Founder</a>
+        <a href="/#research">Research</a>
+        <a href="/writing/">Writing</a>
+        <a href="/founder/">Founder</a>
       </div>
-      <a href="/book/" class="nav-cta">Book a call <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a href="https://hassanalimehdi.com/about/" class="nav-cta">hassanalimehdi.com <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </nav>
@@ -467,13 +511,13 @@
     <div class="hero-grid">
       <div>
         <h1 class="hero-name">Hassan Ali Mehdi</h1>
-        <div class="hero-role">Founder &amp; engineering lead · Codantrix Labs</div>
+        <div class="hero-role">Founder · Codantrix Labs</div>
         <p class="hero-statement">
-          Seven years coding. Three on production <span class="accent">agentic systems.</span> Building from Lahore.
+          AI engineer in Lahore. Coding since 2019. Codantrix Labs is where I build <span class="accent">my own AI projects.</span>
         </p>
         <div class="hero-meta">
           <span><strong>Based</strong> Lahore, Pakistan</span>
-          <span><strong>Working hours</strong> US &amp; EU windows</span>
+          <span><strong>Day job</strong> AI Systems Engineer, Product Faculty</span>
           <span><strong>Email</strong> <a href="mailto:contact@codantrix.com" style="color: var(--ink-soft); border-bottom: 1px solid var(--line-strong);">contact@codantrix.com</a></span>
         </div>
       </div>
@@ -501,17 +545,15 @@
         <span class="bar"></span>
         <span class="name">About me</span>
       </div>
-      <h2 class="sec-title">Seven years in. <span class="muted">Three of them serious.</span></h2>
+      <h2 class="sec-title">Coding since 2019. <span class="muted">The short version.</span></h2>
     </div>
 
     <div class="about-body">
-      <p>I started coding in 9th grade because I couldn't run GTA V on my machine. If I couldn't play games, I'd build them — modeling first, then C# for the scripting. Somewhere in that, the goal shifted from games to engineering. HTML, CSS, JS, then three years of Flutter, then React when my first client asked for it. In 2023, my first semester of university, I started Technologistics and took contract work for an outsourcing firm. I learned the firm was billing clients $2 — 3K for systems I was shipping alone, while I earned 30 — 50K PKR. That's when I decided I'd only work on my own company. In 2025 I rebranded and registered Codantrix Labs with the SECP. Seven years in, three of them serious. I've fallen, but I haven't lost.</p>
+      <p>I started coding in 9th grade because I couldn't run GTA V on my machine. If I couldn't play games, I'd build them — modeling first, then C# for the scripting. Somewhere in that, the goal shifted from games to engineering. HTML, CSS, JS, then three years of Flutter, then React when my first client asked for it. In 2023, my first semester of university, I started Technologistics and took contract work for an outsourcing firm. I learned the firm was billing clients $2 — 3K for systems I was shipping alone, while I earned 30 — 50K PKR. That's when I decided I'd only work on my own company. In 2025 I rebranded and registered Codantrix Labs with the SECP. I've fallen, but I haven't lost.</p>
 
-      <p>The agentic shift came from using Gemini as a full system and getting hands-on with GitHub Copilot. The applications go far past coding. The right pipeline saves a company millions in repeat effort. The right agent moves the rote work off a person and leaves room for judgment, review, creative direction. Most people miss the part that's actually hard. In a world where every high-school dropout dreams of being a millionaire, building something that actually scales is the part no one is thinking about. It's easy to dream big. The first step is the hard one.</p>
+      <p>The agentic shift came from using Gemini as a full system and getting hands-on with GitHub Copilot. The applications go far past coding. The right pipeline saves a company years of repeat effort. The right agent moves the rote work off a person and leaves room for judgment, review, creative direction. Most people miss the part that's actually hard. Plenty of people dream of building something big; far fewer think about building something that actually scales. It's easy to dream big. The first step is the hard one.</p>
 
       <p>I never set out to make a lot of cash. I wanted to make something sustainable — something that stays. Codantrix isn't another money-making machine. That's why I'm careful about the work we take. I hate wasting time — what should take a month shouldn't be dragged to six. And the fastest way to lose me is wanting to "try" agentic AI without being ready to commit. These systems cost real money to build well. Plan carefully, ask for options, push back during scoping — but once we ship, the only way back is a new system. <strong>That's not aggression. That's business etiquette.</strong></p>
-
-      <p>During scope calls, ask anything. No question is stupid, no statement is wrong. What I appreciate in return is empathy — talk to us the way you'd want to be talked to. We put everything into the projects we take.</p>
     </div>
   </div>
 </section>
@@ -539,15 +581,15 @@
       </div>
       <div class="tl-item">
         <div class="tl-year">2023</div>
-        <div class="tl-text"><strong>First React client. Founded Technologistics in the first semester of university.</strong> Started contract work for an outsourcing firm shipping agentic systems.</div>
+        <div class="tl-text"><strong>First React client. Started Technologistics in my first semester of university.</strong> Took contract work for an outsourcing firm.</div>
       </div>
       <div class="tl-item">
         <div class="tl-year">2025</div>
-        <div class="tl-text"><strong>Rebranded to Codantrix Labs.</strong> Registered with the SECP in Pakistan. Started taking work directly.</div>
+        <div class="tl-text"><strong>Rebranded and registered as Codantrix Labs.</strong> Registered with the SECP in Pakistan. Took a few client builds directly, and from April to July worked as a software developer on CodAgentic's team.</div>
       </div>
       <div class="tl-item">
         <div class="tl-year">2026</div>
-        <div class="tl-text"><strong>Focused entirely on production agentic systems.</strong> Tier A and Tier B engagements only. Fixed scope, fixed price.</div>
+        <div class="tl-text"><strong>Joined Product Faculty as AI Systems Engineer.</strong> Codantrix Labs became my independent lab: I build and publish my own projects, starting with the Pakistani Banknote Reader. No client builds for now.</div>
       </div>
     </div>
   </div>
@@ -568,7 +610,7 @@
     <div class="currently-card">
       <div class="label">Active focus</div>
       <p>
-        Multi-agent swarms for marketing — agents grounded in a company's data and brand voice, running full campaigns with feedback loops and audience response baked in. The step beyond single-agent copilots.
+        The Pakistani Banknote Reader is live: point a phone at a note and it speaks the value in Urdu or English, offline. 92.1% accurate on other people's photos (<a href="https://boltanote.vercel.app" target="_blank" rel="noopener noreferrer">boltanote.vercel.app</a>). Next in the works: GraspEdge, an agentic visual teaching platform.
       </p>
     </div>
   </div>
@@ -591,9 +633,9 @@
         <span class="ck-label">Email · best</span>
         <span class="ck-value">contact@codantrix.com</span>
       </a>
-      <a href="/book/" class="contact-card">
-        <span class="ck-label">Scope call · 30 min</span>
-        <span class="ck-value">labs.codantrix.com/book</span>
+      <a href="https://scholar.google.com/citations?user=Ht7rA5kAAAAJ" target="_blank" rel="noopener noreferrer" class="contact-card">
+        <span class="ck-label">Google Scholar</span>
+        <span class="ck-value">5 papers, 2026</span>
       </a>
       <a href="https://www.linkedin.com/in/hassan-ali-mehdi/" target="_blank" rel="noopener noreferrer" class="contact-card">
         <span class="ck-label">LinkedIn</span>
@@ -603,9 +645,9 @@
         <span class="ck-label">GitHub</span>
         <span class="ck-value">hassan-ali-mehdi-3024</span>
       </a>
-      <a href="https://hassanalimehdi.dev" target="_blank" rel="noopener noreferrer" class="contact-card">
+      <a href="https://hassanalimehdi.com/about/" target="_blank" rel="noopener" class="contact-card">
         <span class="ck-label">Personal site</span>
-        <span class="ck-value">hassanalimehdi.dev</span>
+        <span class="ck-value">hassanalimehdi.com</span>
       </a>
     </div>
   </div>
@@ -617,33 +659,34 @@
     <div class="footer-grid">
       <div class="col about">
         <a href="/" class="wordmark">
-          <span class="logo-mark"><svg width="38" height="18" viewBox="0 0 2552.94 1200" aria-hidden="true"><use href="#i-logo"/></svg></span>
+          <span class="logo-mark"><svg width="38" height="18" viewBox="0 0 2574.62 1200" aria-hidden="true"><use href="#i-logo"/></svg></span>
           <span>CODANTRIX <span class="sep">·</span> LABS</span>
         </a>
-        <p>Production agentic systems studio. Founded 2023 in Lahore. Working with teams across US and EU time zones.</p>
+        <p>The independent AI lab of Hassan Ali Mehdi, an AI engineer in Lahore, Pakistan. Since 2023. Projects built and published in the open.</p>
       </div>
       <div class="col">
-        <h5>Studio</h5>
-        <a href="/#services">Services</a>
-        <a href="/#how">Process</a>
+        <h5>Lab</h5>
         <a href="/work/">Work</a>
+        <a href="/#research">Research</a>
+        <a href="/founder/">Founder</a>
+        <a href="/brand/">Brand</a>
       </div>
       <div class="col">
-        <h5>Founder</h5>
-        <a href="/founder/">Bio</a>
-        <a href="https://www.linkedin.com/in/hassan-ali-mehdi/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/hassan-ali-mehdi-3024" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://hassanalimehdi.dev" target="_blank" rel="noopener">Personal site</a>
+        <h5>Field notes</h5>
+        <a href="/writing/">Writing</a>
+        <a href="/field-notes/">Get field notes</a>
+        <a href="/writing/rss.xml">RSS</a>
       </div>
       <div class="col">
-        <h5>Contact</h5>
-        <a href="mailto:contact@codantrix.com">contact@codantrix.com</a>
-        <a href="/book/">Book a call</a>
-        <a href="/studio/">Lahore, Pakistan</a>
+        <h5>Elsewhere</h5>
+        <a href="https://hassanalimehdi.com/about/">hassanalimehdi.com</a>
+        <a href="https://www.linkedin.com/in/hassan-ali-mehdi">LinkedIn</a>
+        <a href="https://github.com/Hassan-Ali-Mehdi-3024">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=Ht7rA5kAAAAJ">Google Scholar</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Codantrix Labs · SECP-registered in Pakistan</span>
+      <span>© 2026 Codantrix Labs · SECP-registered in Pakistan · <a href="mailto:contact@codantrix.com">contact@codantrix.com</a></span>
       <span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
     </div>
     <div class="colophon">Set in Outfit &amp; Poppins. Hand-built. Hosted on Cloudflare.</div>

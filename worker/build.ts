@@ -11,4 +11,4 @@
  * post-deploy. Trivial cleanups can leave it as-is.
  */
 
-export const BUILD_REV = "2026-04-28-phase1-seo+writing-kb";
+export const BUILD_REV = "2026-12-02-proof-only";

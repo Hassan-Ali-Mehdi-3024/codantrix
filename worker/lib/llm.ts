@@ -281,7 +281,7 @@ export async function runChatLoop(args: RunChatLoopArgs): Promise<void> {
   await args.sse.send({
     type: "error",
     message:
-      "Tool-call loop hit iteration cap. Try rephrasing or book a scope call.",
+      "Tool-call loop hit iteration cap. Try rephrasing, or email contact@codantrix.com.",
   });
 }
 

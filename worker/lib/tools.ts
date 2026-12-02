@@ -1,31 +1,18 @@
 /**
- * Tools for the /book scope assistant.
+ * Tools for the lab assistant (/api/chat).
  *
- * Architecture (locked 2026-04-26 evening): 4 tools, kept tight to fit
- * Groq's 6K TPM cap on a 2-call tool-using turn.
+ * Since 2026-12-02 (proof-only lab) there is one tool, get_info: a read-only
+ * dispatcher over worker/lib/kb.ts. The lead-capture and Calendly tools were
+ * removed with the /book page: the lab takes no client work, so the
+ * assistant has nothing to sell, schedule or capture. (Git history has the
+ * old executors if they are ever needed again.)
  *
- *   get_info               unified read-only KB dispatcher (topic-driven)
- *   capture_lead           writes to D1
- *   check_availability     reads Calendly
- *   create_scheduling_link writes Calendly (creates single-use link)
- *
- * Why one info tool instead of four: each schema entry costs ~80–150
- * tokens of prompt every turn. Going from 4 read tools to 1 saved
- * ~400 input tokens. The model picks topic via a string param instead
- * of picking among separate tool names — slightly less reliable but
- * fits the TPM budget. If quality regresses, the right move is a paid
- * tier with prompt caching, not more tools.
+ * One info tool keeps the schema cost low under Groq's 6K TPM cap.
  */
 
 import { KB } from "./kb";
-import { insertLead } from "./db";
-import {
-  createSchedulingLink as cdyCreateSchedulingLink,
-  listActiveEventTypes,
-  listAvailableTimes,
-  pickScopeEventType,
-} from "./calendly";
 import type { D1Database } from "@cloudflare/workers-types";
+import type { LeadEmailData } from "./email";
 
 export interface ToolSchema {
   type: "function";
@@ -47,13 +34,13 @@ export const TOOL_SCHEMAS: ToolSchema[] = [
     function: {
       name: "get_info",
       description:
-        "Fetch read-only studio info by topic. Use 'tier_a' or 'tier_b' for full tier includes/scope; 'process' for the 4-phase delivery; 'work' for past anonymized projects; 'writing' for published blog posts; 'faq:<keywords>' for FAQ search (e.g. 'faq:IP ownership', 'faq:NDA', 'faq:pricing structure').",
+        "Fetch read-only facts about the lab by topic. 'about' for who Hassan is and what the lab is; 'work' for what he has built and what his part was; 'research' for his five 2026 journal papers; 'writing' for the blog and field notes; 'links' for where to find him; 'faq:<keywords>' for FAQ search (e.g. 'faq:hire', 'faq:accuracy').",
       parameters: {
         type: "object",
         properties: {
           topic: {
             type: "string",
-            description: "One of: tier_a, tier_b, process, work, faq:<keywords>",
+            description: "One of: about, work, research, writing, links, faq:<keywords>",
           },
         },
         required: ["topic"],
@@ -61,72 +48,29 @@ export const TOOL_SCHEMAS: ToolSchema[] = [
       },
     },
   },
-  {
-    type: "function",
-    function: {
-      name: "capture_lead",
-      description:
-        "Save the visitor's email so Hassan can follow up. PREFERRED when visitor signals interest. Call ONLY when visitor has given an email in the conversation.",
-      parameters: {
-        type: "object",
-        properties: {
-          email: { type: "string", description: "Visitor's email." },
-          name: { type: "string", description: "Visitor's name if shared, else empty." },
-          context: { type: "string", description: "Short summary of what they want follow-up on." },
-        },
-        required: ["email"],
-        additionalProperties: false,
-      },
-    },
-  },
-  {
-    type: "function",
-    function: {
-      name: "check_availability",
-      description:
-        "Read live Calendly slots (next 7 days, up to 6 results). Call ONLY when visitor asks 'when can we talk' or 'what times work'.",
-      parameters: {
-        type: "object",
-        properties: {
-          days_ahead: { type: "integer", minimum: 1, maximum: 7 },
-        },
-        additionalProperties: false,
-      },
-    },
-  },
-  {
-    type: "function",
-    function: {
-      name: "create_scheduling_link",
-      description:
-        "Create a single-use Calendly URL. Call ONLY when visitor explicitly says they want to book/schedule. Do NOT call when visitor expresses pain or interest — those are signals for capture_lead, not this.",
-      parameters: { type: "object", properties: {}, additionalProperties: false },
-    },
-  },
 ];
 
 // ============ Executor ============
 
+/**
+ * Kept as-is so worker/routes/chat.ts doesn't change. calendlyToken and
+ * onLeadInserted are no longer used by any tool.
+ */
 export interface ToolContext {
   db: D1Database;
   conversationId: string;
   calendlyToken?: string;
+  onLeadInserted?: (lead: LeadEmailData) => void;
 }
 
 export async function runTool(
   name: string,
   args: Record<string, unknown>,
-  ctx: ToolContext
+  _ctx: ToolContext
 ): Promise<unknown> {
   switch (name) {
     case "get_info":
       return runGetInfo(args);
-    case "capture_lead":
-      return runCaptureLead(args, ctx);
-    case "check_availability":
-      return runCheckAvailability(args, ctx);
-    case "create_scheduling_link":
-      return runCreateSchedulingLink(ctx);
     default:
       return { error: `Unknown tool: ${name}` };
   }
@@ -138,67 +82,61 @@ function runGetInfo(args: Record<string, unknown>): unknown {
   const raw = String(args["topic"] ?? "").trim().toLowerCase();
   if (!raw) return { error: "topic required" };
 
-  if (raw === "tier_a" || raw === "tier-a" || raw === "a") {
-    return tierPayload("A");
+  const key = raw.replace(/[\s-]+/g, "_");
+  if (key === "about" || key === "lab" || key === "hassan" || key === "founder") {
+    return aboutPayload();
   }
-  if (raw === "tier_b" || raw === "tier-b" || raw === "b") {
-    return tierPayload("B");
-  }
-  if (raw === "process") {
-    return processPayload();
-  }
-  if (raw === "work") {
+  if (key === "work" || key === "projects" || key === "banknote_reader") {
     return workPayload();
   }
-  if (raw === "writing" || raw === "blog" || raw === "posts") {
+  if (key === "research" || key === "papers" || key === "publications") {
+    return researchPayload();
+  }
+  if (key === "writing" || key === "blog" || key === "posts" || key === "field_notes") {
     return writingPayload();
   }
+  if (key === "links" || key === "contact") {
+    return linksPayload();
+  }
   if (raw.startsWith("faq:") || raw.startsWith("faq ")) {
-    const query = raw.replace(/^faq[: ]/, "").trim();
-    return faqPayload(query);
+    return faqPayload(raw.replace(/^faq[: ]/, "").trim());
   }
   // Loose fallback: any unrecognized topic gets treated as a FAQ search.
   return faqPayload(raw);
 }
 
-function tierPayload(id: "A" | "B"): unknown {
-  const tier = KB.tiers.find((t) => t.id === id);
-  if (!tier) return { error: "tier not found" };
+function aboutPayload(): unknown {
+  const l = KB.lab;
   return {
-    tier_id: tier.id,
-    name: tier.name,
-    price: tier.price_range,
-    duration: tier.duration_range,
-    description: tier.description,
-    includes: tier.includes,
-    note: "Fixed-scope, fixed-price. 50% upfront, 50% on delivery.",
-  };
-}
-
-function processPayload(): unknown {
-  return {
-    duration_range: KB.process.duration_range,
-    phases: KB.process.phases.map((p) => ({
-      step: `${p.num} ${p.name}`,
-      title: p.title,
-      description: p.description,
-      duration: p.duration,
-    })),
+    summary: l.summary,
+    founder: l.founder_full,
+    day_job: l.day_job,
+    history: l.founded,
+    location: `${l.location} (${l.timezone})`,
+    client_work: l.client_work,
+    in_the_works: KB.in_the_works,
   };
 }
 
 function workPayload(): unknown {
   return {
-    cards: KB.work.map((w) => ({
-      vertical: w.vertical,
-      tier: w.tier,
-      duration: w.duration,
+    items: KB.work.map((w) => ({
       title: w.title,
+      kind: w.kind,
       summary: w.description,
-      outcome: w.outcome,
-      stack: w.stack,
+      links: w.links ?? [],
     })),
-    note: "Past clients anonymous by default. Names shared only with sign-off.",
+    in_the_works: KB.in_the_works,
+    note: "CodAgentic's projects belong to CodAgentic. Never present them as the lab's.",
+  };
+}
+
+function researchPayload(): unknown {
+  return {
+    papers: KB.papers.map((p) => ({ title: p.title, venue: p.venue, date: p.date, url: p.url })),
+    scholar: KB.links.scholar,
+    orcid: KB.links.orcid,
+    note: "Co-authored. The three AMARR papers list his affiliation as Codantrix Labs, Lahore.",
   };
 }
 
@@ -206,14 +144,21 @@ function writingPayload(): unknown {
   return {
     description: KB.writing.description,
     index_url: KB.links.writing,
+    field_notes_url: KB.links.field_notes,
     rss_url: KB.links.rss,
-    posts: KB.writing.posts.map((p) => ({
-      title: p.title,
-      url: `${KB.links.writing}${p.slug}/`,
-      excerpt: p.excerpt,
-      tags: p.tags,
-    })),
-    note: "Share a relevant URL only when the visitor asks about writing, examples, or the studio approach. Do not pitch posts unprompted.",
+  };
+}
+
+function linksPayload(): unknown {
+  const k = KB.links;
+  return {
+    email: KB.contact.email,
+    personal_site: k.personal_site,
+    founder_page: k.founder_page,
+    linkedin: k.linkedin,
+    github: k.github,
+    scholar: k.scholar,
+    orcid: k.orcid,
   };
 }
 
@@ -223,7 +168,7 @@ function faqPayload(query: string): unknown {
     .split(/\s+/)
     .filter((t) => t.length > 2);
   if (tokens.length === 0) {
-    return { matches: [], note: "Topic too short. Suggest the visitor ask on the call." };
+    return { matches: [], note: "Topic too short. Point the visitor to " + KB.links.personal_site };
   }
   const scored = KB.faqs.map((f) => {
     const hay = (f.q + " " + f.a).toLowerCase();
@@ -237,122 +182,7 @@ function faqPayload(query: string): unknown {
     .slice(0, 3)
     .map((x) => ({ q: x.f.q, a: x.f.a }));
   if (matches.length === 0) {
-    return { matches: [], note: "No FAQ match. Suggest the call or email." };
+    return { matches: [], note: "No FAQ match. Point the visitor to " + KB.links.personal_site + " or " + KB.contact.email };
   }
   return { matches };
-}
-
-// ============ Action executors ============
-
-async function runCaptureLead(
-  args: Record<string, unknown>,
-  ctx: ToolContext
-): Promise<unknown> {
-  const email = String(args["email"] ?? "").trim();
-  const visitorName = String(args["name"] ?? "").trim() || null;
-  const context = String(args["context"] ?? "").trim() || null;
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return { ok: false, error: "Email format invalid. Ask the visitor to retype." };
-  }
-  const result = await insertLead(ctx.db, {
-    conversationId: ctx.conversationId,
-    email,
-    name: visitorName,
-    context,
-  });
-  return {
-    ok: true,
-    inserted: result.inserted,
-    note: result.inserted
-      ? "Lead saved. Confirm Hassan will follow up within one business day. If they want to also book, you can offer create_scheduling_link."
-      : "Already on file from the last 24h. Confirm they're in the queue.",
-  };
-}
-
-async function runCheckAvailability(
-  args: Record<string, unknown>,
-  ctx: ToolContext
-): Promise<unknown> {
-  if (!ctx.calendlyToken) {
-    return {
-      ok: false,
-      error: "calendly-not-configured",
-      note: "Direct visitor to https://calendly.com/hassanalimehdi.",
-    };
-  }
-  const daysRaw = Number(args["days_ahead"] ?? 7);
-  const days =
-    Number.isFinite(daysRaw) && daysRaw >= 1 && daysRaw <= 7 ? Math.floor(daysRaw) : 7;
-
-  const evRes = await listActiveEventTypes(ctx.calendlyToken);
-  if (!evRes.ok) {
-    return { ok: false, error: "calendly-error", note: "Direct to https://calendly.com/hassanalimehdi." };
-  }
-  const event = pickScopeEventType(evRes.data);
-  if (!event) {
-    return {
-      ok: true,
-      slots: [],
-      note: "No active event types yet. Suggest emailing contact@codantrix.com.",
-    };
-  }
-  const now = new Date();
-  const start = new Date(now.getTime() + 5 * 60 * 1000);
-  const end = new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
-  const slotsRes = await listAvailableTimes(
-    ctx.calendlyToken,
-    event.uri,
-    start.toISOString(),
-    end.toISOString()
-  );
-  if (!slotsRes.ok) {
-    return { ok: false, error: "calendly-error", note: "Direct to https://calendly.com/hassanalimehdi." };
-  }
-  const slots = slotsRes.data.slice(0, 6).map((s) => ({ start_time_iso: s.start_time }));
-  return {
-    ok: true,
-    event_type: { name: event.name, duration_min: event.duration },
-    slots,
-    note:
-      slots.length === 0
-        ? "No open slots in window. Suggest different week or email."
-        : "Times in UTC. Tell visitor booking page shows local time.",
-  };
-}
-
-async function runCreateSchedulingLink(ctx: ToolContext): Promise<unknown> {
-  if (!ctx.calendlyToken) {
-    return {
-      ok: false,
-      booking_url: "https://calendly.com/hassanalimehdi",
-      note: "Use public URL as fallback.",
-    };
-  }
-  const evRes = await listActiveEventTypes(ctx.calendlyToken);
-  if (!evRes.ok) {
-    return {
-      ok: false,
-      booking_url: "https://calendly.com/hassanalimehdi",
-      note: "Calendly call failed; use public URL.",
-    };
-  }
-  const event = pickScopeEventType(evRes.data);
-  if (!event) {
-    return {
-      ok: false,
-      booking_url: "https://calendly.com/hassanalimehdi",
-      note: "No active event types. Use public URL.",
-    };
-  }
-  const linkRes = await cdyCreateSchedulingLink(ctx.calendlyToken, event.uri);
-  if (!linkRes.ok) {
-    return { ok: false, booking_url: event.scheduling_url, note: "Falling back to public event URL." };
-  }
-  return {
-    ok: true,
-    booking_url: linkRes.data.booking_url,
-    single_use: true,
-    note: "Surface URL on its own line so widget renders it clickable.",
-  };
 }
