@@ -15,6 +15,7 @@ Location: Lahore, Pakistan (UTC+5)
 
 - Construction project platform (his own client build): project tracking, client progress dashboards, inventory, and investor portals with live returns. One database, three tailored views.
 - Document-to-tutor app (Turbo-Learn, a semester project with two classmates): upload a document and get quizzes, flashcards and a chat tutor grounded in it. The repo is private.
+- Quiet Assistant (his own, open source): the backend of his personal assistant for tasks and money. Claude writes to it over MCP; a phone app reads it over HTTP; a scheduler sends digests and alerts. Python, FastAPI, PostgreSQL. https://labs.codantrix.com/work/quiet-assistant/
 - Team work at CodAgentic (2025): as part of CodAgentic's team he worked on a real-estate deal copilot, a field-service operations system and a UK data-extraction pipeline. Those products belong to CodAgentic.
 
 In the works: GraspEdge, an agentic visual teaching platform.

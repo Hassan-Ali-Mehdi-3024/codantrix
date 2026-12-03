@@ -212,6 +212,7 @@ export async function handleSitemap(
   const staticUrls: { loc: string; lastmod: string; priority: string }[] = [
     { loc: "https://labs.codantrix.com/", lastmod: SHIFT, priority: "1.0" },
     { loc: "https://labs.codantrix.com/work/", lastmod: SHIFT, priority: "0.9" },
+    { loc: "https://labs.codantrix.com/work/quiet-assistant/", lastmod: "2026-12-03", priority: "0.8" },
     { loc: "https://labs.codantrix.com/founder/", lastmod: SHIFT, priority: "0.9" },
     { loc: "https://labs.codantrix.com/writing/", lastmod: today(), priority: "0.8" },
     { loc: "https://labs.codantrix.com/field-notes/", lastmod: SHIFT, priority: "0.6" },
