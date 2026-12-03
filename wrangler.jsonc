@@ -3,6 +3,10 @@
 	"name": "codantrix-labs",
 	// Pinned 2026-09-24 so a login to another Cloudflare account can never deploy here.
 	"account_id": "d36d3eff86e424d9ae8543b9c3c632f9",
+	// 3 Dec 2026 (Hassan): only labs.codantrix.com serves the site; no workers.dev copy,
+	// no per-version preview URLs.
+	"workers_dev": false,
+	"preview_urls": false,
 	"main": "worker/index.ts",
 	"compatibility_date": "2026-02-03",
 	"compatibility_flags": [
