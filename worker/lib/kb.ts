@@ -86,10 +86,20 @@ export const KB: KB = {
     day_job: "AI Systems Engineer at Product Faculty, full-time since March 2026",
     client_work: "The lab takes no client work: no projects, prices or calls to book.",
     summary:
-      "Codantrix Labs is the independent AI lab of Hassan Ali Mehdi, an AI engineer in Lahore. He builds and publishes his own AI projects here. Coding since 2019. Co-author of five journal papers in 2026.",
+      "Codantrix Labs is the independent AI lab of Hassan Ali Mehdi, an AI engineer in Lahore. He builds and publishes his own AI projects here. Building software since 2019. Co-author of five journal papers in 2026.",
   },
 
   work: [
+    {
+      title: "Quiet Assistant",
+      kind: "His own project, open source; the system behind his day",
+      description:
+        "The backend of his personal assistant for tasks and money. Claude writes to it over MCP, a phone app reads it over HTTP, and a scheduler sends two daily digests and urgent alerts. He designed the system and built the backend. Python, FastAPI, PostgreSQL.",
+      links: [
+        "https://labs.codantrix.com/work/quiet-assistant/",
+        "https://github.com/Hassan-Ali-Mehdi-3024/quiet-assistant",
+      ],
+    },
     {
       title: "Pakistani Banknote Reader",
       kind: "His own project, public and open source",
@@ -98,7 +108,6 @@ export const KB: KB = {
       links: [
         "https://boltanote.vercel.app",
         "https://github.com/Hassan-Ali-Mehdi-3024/boltanote",
-        "https://youtu.be/P0O-qhMldGI",
       ],
     },
     {
@@ -187,7 +196,7 @@ export const KB: KB = {
     },
     {
       q: "Who is Hassan Ali Mehdi?",
-      a: "An AI engineer in Lahore, Pakistan. AI Systems Engineer at Product Faculty and founder of Codantrix Labs. Coding since 2019. Co-author of five journal papers in 2026.",
+      a: "An AI engineer in Lahore, Pakistan. AI Systems Engineer at Product Faculty and founder of Codantrix Labs. Building software since 2019. Co-author of five journal papers in 2026.",
     },
     {
       q: "How old is the lab?",

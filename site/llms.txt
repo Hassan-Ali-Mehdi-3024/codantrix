@@ -4,18 +4,18 @@
 
 URL: https://labs.codantrix.com (codantrix.com redirects here)
 Contact: contact@codantrix.com
-Founder: Hassan Ali Mehdi. AI Systems Engineer at Product Faculty (full-time since March 2026) and founder of Codantrix Labs. Coding since 2019. Co-author of five journal papers (2026). Personal site: https://hassanalimehdi.com/about/
+Founder: Hassan Ali Mehdi. AI Systems Engineer at Product Faculty (full-time since March 2026) and founder of Codantrix Labs. Building software since 2019. Co-author of five journal papers (2026). Personal site: https://hassanalimehdi.com/about/
 Location: Lahore, Pakistan (UTC+5)
 
 ## Built and public
 
-- Pakistani Banknote Reader: a talking banknote reader for blind people. Point a phone at a note and it speaks the value in Urdu or English, offline, in any phone browser. 92.1% accurate on 63 photos from other photographers (none used in training); it speaks only when three frames agree. Live app: https://boltanote.vercel.app · Code: https://github.com/Hassan-Ali-Mehdi-3024/boltanote · Film: https://youtu.be/P0O-qhMldGI
+- Quiet Assistant (his own, open source), the system behind his day: the backend of his personal assistant for tasks and money. Claude writes to it over MCP; a phone app reads it over HTTP; a scheduler sends digests and alerts. Python, FastAPI, PostgreSQL. https://labs.codantrix.com/work/quiet-assistant/
+- Pakistani Banknote Reader: a talking banknote reader for blind people. Point a phone at a note and it speaks the value in Urdu or English, offline, in any phone browser. 92.1% accurate on 63 photos from other photographers (none used in training); it speaks only when three frames agree. Live app: https://boltanote.vercel.app · Code: https://github.com/Hassan-Ali-Mehdi-3024/boltanote
 
 ## Earlier builds
 
 - Construction project platform (his own client build): project tracking, client progress dashboards, inventory, and investor portals with live returns. One database, three tailored views.
 - Document-to-tutor app (Turbo-Learn, a semester project with two classmates): upload a document and get quizzes, flashcards and a chat tutor grounded in it. The repo is private.
-- Quiet Assistant (his own, open source): the backend of his personal assistant for tasks and money. Claude writes to it over MCP; a phone app reads it over HTTP; a scheduler sends digests and alerts. Python, FastAPI, PostgreSQL. https://labs.codantrix.com/work/quiet-assistant/
 - Team work at CodAgentic (2025): as part of CodAgentic's team he worked on a real-estate deal copilot, a field-service operations system and a UK data-extraction pipeline. Those products belong to CodAgentic.
 
 In the works: GraspEdge, an agentic visual teaching platform.
@@ -34,7 +34,7 @@ Google Scholar: https://scholar.google.com/citations?user=Ht7rA5kAAAAJ · ORCID:
 
 ## Pages
 
-- [Home](https://labs.codantrix.com/): what the lab is, the Banknote Reader, the papers.
+- [Home](https://labs.codantrix.com/): what the lab is, Quiet Assistant, the papers.
 - [Work](https://labs.codantrix.com/work/): what Hassan has built, and what his part was.
 - [Founder](https://labs.codantrix.com/founder/): Hassan Ali Mehdi in his own words, and how to reach him.
 - [Writing](https://labs.codantrix.com/writing/): notes from the lab. RSS: /writing/rss.xml
