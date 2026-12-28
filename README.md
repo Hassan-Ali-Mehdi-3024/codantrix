@@ -1,6 +1,6 @@
 # labs.codantrix.com
 
-Source of [labs.codantrix.com](https://labs.codantrix.com), the site of Codantrix Labs: the independent AI lab of [Hassan Ali Mehdi](https://hassanalimehdi.com/about/) in Lahore, Pakistan. The lab builds and publishes its own AI projects. The first public one is the [Pakistani Banknote Reader](https://github.com/Hassan-Ali-Mehdi-3024/boltanote).
+Source of [labs.codantrix.com](https://labs.codantrix.com), the site of Codantrix Labs: the independent AI lab of [Hassan Ali Mehdi](https://hassanalimehdi.com/about/) in Lahore, Pakistan. The lab builds and publishes its own AI projects. The lead one is [Quiet Assistant](https://github.com/Hassan-Ali-Mehdi-3024/quiet-assistant), the system behind his day ([how it works](https://labs.codantrix.com/work/quiet-assistant/)). The [Pakistani Banknote Reader](https://github.com/Hassan-Ali-Mehdi-3024/boltanote) is public too.
 
 ## How it's built
 
