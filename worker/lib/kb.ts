@@ -83,7 +83,7 @@ export const KB: KB = {
     location: "Lahore, Pakistan",
     timezone: "UTC+5",
     founded: "Started in 2023 as Technologistics.pk. Registered as Codantrix Labs with the SECP in 2025.",
-    day_job: "AI Systems Engineer at Product Faculty, full-time since March 2026",
+    day_job: "Senior AI Engineer, Growth, at Product Faculty, full-time since March 2026",
     client_work: "The lab takes no client work: no projects, prices or calls to book.",
     summary:
       "Codantrix Labs is the independent AI lab of Hassan Ali Mehdi, an AI engineer in Lahore. He builds and publishes his own AI projects here. Building software since 2019. Co-author of five journal papers in 2026.",
@@ -196,7 +196,7 @@ export const KB: KB = {
     },
     {
       q: "Who is Hassan Ali Mehdi?",
-      a: "An AI engineer in Lahore, Pakistan. AI Systems Engineer at Product Faculty and founder of Codantrix Labs. Building software since 2019. Co-author of five journal papers in 2026.",
+      a: "An AI engineer in Lahore, Pakistan. Senior AI Engineer, Growth, at Product Faculty and founder of Codantrix Labs. Building software since 2019. Co-author of five journal papers in 2026.",
     },
     {
       q: "How old is the lab?",

@@ -4,7 +4,7 @@
 
 URL: https://labs.codantrix.com (codantrix.com redirects here)
 Contact: contact@codantrix.com
-Founder: Hassan Ali Mehdi. AI Systems Engineer at Product Faculty (full-time since March 2026) and founder of Codantrix Labs. Building software since 2019. Co-author of five journal papers (2026). Personal site: https://hassanalimehdi.com/about/
+Founder: Hassan Ali Mehdi. Senior AI Engineer, Growth, at Product Faculty (full-time since March 2026) and founder of Codantrix Labs. Building software since 2019. Co-author of five journal papers (2026). Personal site: https://hassanalimehdi.com/about/
 Location: Lahore, Pakistan (UTC+5)
 
 ## Built and public
